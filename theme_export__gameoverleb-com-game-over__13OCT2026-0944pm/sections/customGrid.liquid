@@ -1,0 +1,419 @@
+{% style %}
+  #CustomGrid-{{ section.id }} {
+    padding: clamp(32px, 6vw, 72px) 0;
+    background: {{ section.settings.background | default: 'transparent' }};
+  }
+
+  #CustomGrid-{{ section.id }} .custom-grid__inner {
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 32px);
+  }
+
+  #CustomGrid-{{ section.id }} .custom-grid__header {
+    text-align: center;
+    margin-bottom: clamp(20px, 4vw, 40px);
+  }
+
+  #CustomGrid-{{ section.id }} .custom-grid__title {
+    margin: 0;
+    font-size: 42px;
+    letter-spacing: 0.02em;
+    color:#fff
+  }
+
+  #CustomGrid-{{ section.id }} .custom-grid__subtitle {
+    margin: 8px 0 0;
+    color: #fff;
+    font-size:26px;
+  }
+
+  #CustomGrid-{{ section.id }} .custom-grid__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(120px, 1fr));
+    grid-template-areas:
+      "one two two three"
+      "four two two three"
+      "four five five six";
+    gap: {{ section.settings.grid_gap | default: 8 }}px;
+  }
+
+  #CustomGrid-{{ section.id }} .custom-grid__item {
+    position: relative;
+    overflow: hidden;
+    border-radius: {{ section.settings.corner_radius | default: 8 }}px;
+    /* background: #f2f2f2;
+    color: inherit;
+   
+    display: flex;
+    align-items: flex-end; */
+     text-decoration: none;
+    isolation: isolate;
+  }
+
+  /* #CustomGrid-{{ section.id }} .custom-grid__item:focus-visible {
+    outline: 3px solid rgba(0, 0, 0, 0.5);
+    outline-offset: 3px;
+  } */
+
+  #CustomGrid-{{ section.id }} .custom-grid__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  #CustomGrid-{{ section.id }} .custom-grid__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 300ms ease;
+    display: block;
+  }
+
+  #CustomGrid-{{ section.id }} .custom-grid__item:hover .custom-grid__media img,
+  #CustomGrid-{{ section.id }} .custom-grid__item:focus-visible .custom-grid__media img {
+    transform: scale(1.05);
+  }
+
+  #CustomGrid-{{ section.id }} .custom-grid__label {
+    color: #fff;
+    font-weight: 600;
+    font-size:42px;
+  }
+
+  #CustomGrid-{{ section.id }} .custom-grid__item--1 { grid-area: one; min-height:256px; }
+  #CustomGrid-{{ section.id }} .custom-grid__item--2 { grid-area: two; }
+  #CustomGrid-{{ section.id }} .custom-grid__item--3 { grid-area: three; min-height:528px; }
+  #CustomGrid-{{ section.id }} .custom-grid__item--4 { grid-area: four; min-height:528px }
+  #CustomGrid-{{ section.id }} .custom-grid__item--5 { grid-area: five; }
+  #CustomGrid-{{ section.id }} .custom-grid__item--6 { grid-area: six; min-height:256px }
+
+  @media (max-width: 990px){
+
+  #CustomGrid-{{ section.id }} .custom-grid__item--1 {min-height:256px; }
+  #CustomGrid-{{ section.id }} .custom-grid__item--2 {min-height:300px;}
+  #CustomGrid-{{ section.id }} .custom-grid__item--3 {}
+  #CustomGrid-{{ section.id }} .custom-grid__item--4 {min-height:400px;  }
+  #CustomGrid-{{ section.id }} .custom-grid__item--5 { min-height:300px; }
+  #CustomGrid-{{ section.id }} .custom-grid__item--6 {min-height:256px  }
+  .MobileTopLeft{align-items:flex-start; justify-content:flex-start;}
+  .MobileTopCenter{align-items:flex-start;justify-content:center;}
+  .MobileTopRight{align-items:flex-start;justify-content:flex-end;}
+  .MobileCenterLeft{align-items:center;justify-content:flex-start;}
+  .MobileCenterCenter{align-items:center;justify-content:center;}
+  .MobileCenterRight{align-items:center;justify-content:flex-end; }
+  .MobileBottomLeft{align-items:flex-end;justify-content:flex-start;}
+  .MobileBottomCenter{align-items:flex-end;justify-content:center;}
+  .MobileBottomRight{align-items:flex-end;justify-content:flex-end;}
+  #CustomGrid-{{ section.id }} .custom-grid__label {font-weight: 600;font-size:32px !important;}
+  #CustomGrid-{{ section.id }} .custom-grid__title {
+    font-size: 36px;
+  }
+   #CustomGrid-{{ section.id }} .custom-grid__subtitle {
+    font-size: 20px;
+}
+  }
+
+  @media (max-width: 990px) {
+    #CustomGrid-{{ section.id }} .custom-grid__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: none;
+      grid-template-areas:
+        "one six"
+        "two two"
+        "three four"
+        "five five";
+    }
+  }
+
+  @media (max-width: 600px) {
+    #CustomGrid-{{ section.id }} .custom-grid__grid {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "one"
+        "two"
+        "three"
+        "four"
+        "five"
+        "six";
+    }
+  }
+  #CustomGrid-{{ section.id }}{
+    padding-inline:0;
+    margin:auto;
+  }
+ 
+  .position-container .custom-grid__label{
+     text-decoration:underline;
+     text-underline-offset:10px;
+  }
+  .position-container{
+    display:flex;
+  }
+
+  @media (min-width: 991px){
+  
+   
+  .TopLeft{align-items:flex-start;justify-content:flex-start;}
+  .TopCenter{align-items:flex-start;justify-content:center;}
+  .TopRight{align-items:flex-start;justify-content:flex-end;}
+  .CenterLeft{align-items:center;justify-content:flex-start; }
+  .CenterCenter{align-items:center;justify-content:center;}
+  .CenterRight{align-items:center;justify-content:flex-end; }
+  .BottomLeft{align-items:flex-end;justify-content:flex-start; }
+  .BottomCenter{align-items:flex-end;justify-content:center; }
+  .BottomRight{align-items:flex-end;justify-content:flex-end; }
+}
+  .ImageLabelOuter{
+    position:relative;
+    padding:32px;
+    height:100%;
+    width:100%;
+  }
+
+{% endstyle %}
+
+<section id="CustomGrid-{{ section.id }}">
+  <div class="custom-grid__inner">
+    {% if section.settings.heading or section.settings.subheading %}
+      <div class="custom-grid__header">
+        {% if section.settings.heading %}
+          <h2 class="custom-grid__title">{{ section.settings.heading }}</h2>
+        {% endif %}
+        {% if section.settings.subheading %}
+          <p class="custom-grid__subtitle">{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="custom-grid__grid">
+      {% for block in section.blocks %}
+        {% assign index = forloop.index %}
+        {% assign has_image = block.settings.image %}
+
+
+        <a
+          class="custom-grid__item custom-grid__item--{{ index }}"
+          href="{{ block.settings.link | default: '#' }}"
+          {{ block.shopify_attributes }}
+        >
+          <div class="custom-grid__media">
+            {% if has_image !=blank %}
+              {{
+                block.settings.image
+                | image_url: width: 1200
+                | image_tag: loading: 'lazy', alt: block.settings.image_alt | escape
+              }}
+            
+            {% endif %}
+          </div>
+          {% if block.settings.label != blank %}
+          <div class="ImageLabelOuter position-container {{ block.settings.textPositionImage }} {{ block.settings.textPositionImageMobile }}">
+            <h3 class="custom-grid__label"style="color:{{ block.settings.text_color }}; font-size:{{ section.settings.font-size }}px;">{{ block.settings.label }}</h3>
+          </div>
+        {% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured categories"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Highlight key areas with a flexible grid layout."
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Section max width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "default":1400,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "font-size",
+      "label": "Font Size",
+      "min": 16,
+      "max": 100,
+      "step": 1,
+      "default":24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Grid gap (px)",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius (px)",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section background",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        {
+        "type": "select",
+        "id": "textPositionImage",
+        "label": "Text position on desktop",
+        "options": [
+          {
+            "label": "Top left",
+            "value": "TopLeft"
+          },
+          {
+            "label": "Top Center",
+            "value": "TopCenter"
+          },
+          {
+            "label": "Top Right",
+            "value": "TopRight"
+          },
+          {
+            "label": "Center left",
+            "value": "CenterLeft"
+          },
+          {
+            "label": "Center Center",
+            "value": "CenterCenter"
+          },
+          {
+            "label": "Center Right",
+            "value": "CenterRight"
+          },
+          {
+            "label": "Bottom Left",
+            "value": "BottomLeft"
+          },
+          {
+            "label": "Bottom Center",
+            "value": "BottomCenter"
+          },
+          {
+            "label": "Bottom Right ",
+            "value": "BottomRight"
+          },
+        ]
+        },
+        {
+        "type": "select",
+        "id": "textPositionImageMobile",
+        "label": "Text position on mobile",
+        "options": [
+          {
+            "label": "Top left",
+            "value": "MobileTopLeft"
+          },
+          {
+            "label": "Top Center",
+            "value": "MobileTopCenter"
+          },
+          {
+            "label": "Top Right",
+            "value": "MobileTopRight"
+          },
+          {
+            "label": "Center left",
+            "value": "MobileCenterLeft"
+          },
+          {
+            "label": "Center Center",
+            "value": "MobileCenterCenter"
+          },
+          {
+            "label": "Center Right",
+            "value": "MobileCenterRight"
+          },
+          {
+            "label": "Bottom Left",
+            "value": "MobileBottomLeft"
+          },
+          {
+            "label": "Bottom Center",
+            "value": "MobileBottomCenter"
+          },
+          {
+            "label": "Bottom Right ",
+            "value": "MobileBottomRight"
+          },
+        ]
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background image"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color"
+        }
+        
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom grid",
+      "blocks": [
+        {"type": "tile", "settings": {"label": "Tile 1"}},
+        {"type": "tile", "settings": {"label": "Tile 2"}},
+        {"type": "tile", "settings": {"label": "Tile 3"}},
+        {"type": "tile", "settings": {"label": "Tile 4"}},
+        {"type": "tile", "settings": {"label": "Tile 5"}},
+        {"type": "tile", "settings": {"label": "Tile 6"}}
+      ]
+    }
+  ],
+  "max_blocks": 6
+}
+{% endschema %}

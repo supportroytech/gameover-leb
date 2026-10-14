@@ -1,0 +1,317 @@
+{% comment %}
+  Text Lens Zoom – GSAP ScrollTrigger (Shopify Section)
+  Updated:
+  - video_url -> video_picker
+  - stronger autoplay handling
+  - FIX: prevent next sections overlapping while pinned
+    * pinSpacing: true
+    * section z-index raised
+{% endcomment %}
+
+<section id="text-lens-zoom-{{ section.id }}" class="section-text-lens-zoom isolate">
+  <text-lens-zoom
+    class="sticky-scroll sticky-scroll--effect"
+    data-sticky-distance="{{ section.settings.sticky_distance }}"
+    data-scale-to="{{ section.settings.scale_to }}"
+  >
+    <div class="sticky-scroll-container">
+
+      <div class="appear-content">
+        <h2 class="rte">
+          <strong>{{ section.settings.heading }}</strong>
+        </h2>
+      </div>
+
+      <div class="video-model-media">
+        {% if section.settings.use_video and section.settings.video != blank %}
+          {{ section.settings.video
+            | video_tag:
+              autoplay: true,
+              loop: true,
+              muted: true,
+              controls: false,
+              playsinline: true,
+              preload: "metadata"
+          }}
+        
+        {% endif %}
+      </div>
+
+    </div>
+  </text-lens-zoom>
+</section>
+
+<style>
+  #text-lens-zoom-{{ section.id }} {
+    --opacity-change-ratio: 1;
+    --scale-change-ratio: 1;
+    margin-top: 0;
+    margin-bottom: {{ section.settings.bottom_spacing }}px;
+    position: relative;
+    z-index: 10; /* FIX: keep above other sections while pinned */
+    background: #000;
+    color: #fff;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    isolation: isolate; /* extra safety for stacking */
+  }
+
+  #text-lens-zoom-{{ section.id }} text-lens-zoom.sticky-scroll {
+    display: block;
+    position: relative;
+    width: 100%;
+  }
+
+#text-lens-zoom-{{ section.id }} .sticky-scroll-container {
+  position: relative;  /* GSAP pin karega */
+  height: 100vh;       /* stable */
+  overflow: hidden;
+}
+
+
+
+  #text-lens-zoom-{{ section.id }} .video-model-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  #text-lens-zoom-{{ section.id }} .video-model-media video,
+  #text-lens-zoom-{{ section.id }} .video-model-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  #text-lens-zoom-{{ section.id }} .appear-content {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    color: #fff;
+    mix-blend-mode: darken;
+    will-change: transform, opacity;
+    opacity: var(--opacity-change-ratio, 1);
+    transform: scale(var(--scale-change-ratio, 1)) translateZ(0);
+  }
+
+  #text-lens-zoom-{{ section.id }} .appear-content h2 {
+    max-width: 65rem;
+    font-size: {{ section.settings.heading_size_desktop }}rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    line-height: 1;
+    text-align: center;
+    margin: 0;
+    padding: 0 1rem;
+  }
+
+  @media (max-width: 749px) {
+    #text-lens-zoom-{{ section.id }} .appear-content h2 {
+      font-size: {{ section.settings.heading_size_mobile }}rem;
+      {% if section.settings.rotate_on_mobile %}
+      transform: rotate(-90deg);
+      {% endif %}
+    }
+  }
+
+  #text-lens-zoom-{{ section.id }} .tlz-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #bbb;
+    background: #111;
+    font-size: 1.2rem;
+  }
+</style>
+
+<script>
+(function() {
+  function loadScriptOnce(src) {
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[data-tlz-src="' + src + '"]');
+      if (existing) return resolve();
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.setAttribute('data-tlz-src', src);
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  async function ensureGSAP() {
+    if (window.gsap && window.ScrollTrigger) return;
+    await loadScriptOnce("https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js");
+    await loadScriptOnce("https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js");
+    window.gsap.registerPlugin(window.ScrollTrigger);
+  }
+
+  class TextLensZoom extends HTMLElement {
+    connectedCallback() {
+      this._init();
+      this._onResize = () => this._init(true);
+      window.addEventListener("resize", this._onResize);
+    }
+
+    disconnectedCallback() {
+      window.removeEventListener("resize", this._onResize);
+      this._kill();
+    }
+
+    _kill() {
+      if (this._st) { this._st.kill(); this._st = null; }
+      if (this._tween) { this._tween.kill(); this._tween = null; }
+    }
+
+    async _init() {
+      await ensureGSAP();
+      const isMobile = window.matchMedia("max-width:749px").matches;
+      const distance = !isMobile ? parseFloat(this.dataset.stickyDistance || "1500"):"700";
+      const scaleTo  = parseFloat(this.dataset.scaleTo || "6");
+      const stickyContainer = this.querySelector(".sticky-scroll-container");
+      if (!stickyContainer) return;
+
+      // create scroll room for pin duration
+      this.style.height = (window.innerHeight + distance) + "px";
+
+      this._kill();
+
+      this._tween = window.gsap.to(this, {
+        "--opacity-change-ratio": 0,
+        "--scale-change-ratio": scaleTo,
+        ease: "none",
+        scrollTrigger: {
+        trigger: this,
+        start: "top top",
+        end: "+=" + distance,
+        scrub: true,
+        pin: isMobile ? false : stickyContainer,
+        pinSpacing: isMobile ? false : true
+      }
+
+      });
+
+      this._st = this._tween.scrollTrigger;
+
+      // --- FORCE AUTOPLAY (Safari/iOS fix) ---
+      const video = this.querySelector("video");
+      if (video) {
+        video.muted = true;
+        video.playsInline = true;
+        video.autoplay = true;
+        video.loop = true;
+
+        const tryPlay = () => {
+          const p = video.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        };
+
+        // try immediately + after metadata + after a tick
+        tryPlay();
+        video.addEventListener("loadedmetadata", tryPlay, { once: true });
+        setTimeout(tryPlay, 150);
+      }
+    }
+  }
+
+  if (!customElements.get("text-lens-zoom")) {
+    customElements.define("text-lens-zoom", TextLensZoom);
+  }
+
+  document.addEventListener("shopify:section:load", (e) => {
+    e.target.querySelectorAll("text-lens-zoom").forEach(el => el._init && el._init());
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Text Lens Zoom (GSAP)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading text",
+      "default": "LET‘S BEGIN"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading size (desktop, rem)",
+      "min": 3,
+      "max": 12,
+      "step": 0.5,
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size (mobile, rem)",
+      "min": 2,
+      "max": 10,
+      "step": 0.5,
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "rotate_on_mobile",
+      "label": "Rotate text on mobile (-90°)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "use_video",
+      "label": "Use video",
+      "default": true
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video (picker)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Fallback image (used if video off/empty)"
+    },
+    {
+      "type": "range",
+      "id": "sticky_distance",
+      "label": "Sticky scroll distance (px)",
+      "min": 500,
+      "max": 4000,
+      "step": 100,
+      "default": 1500
+    },
+    {
+      "type": "range",
+      "id": "scale_to",
+      "label": "Scale to",
+      "min": 1,
+      "max": 10,
+      "step": 0.5,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "bottom_spacing",
+      "label": "Bottom spacing (px)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 80
+    }
+  ],
+  "presets": [
+    { "name": "Text Lens Zoom (GSAP)" }
+  ]
+}
+{% endschema %}

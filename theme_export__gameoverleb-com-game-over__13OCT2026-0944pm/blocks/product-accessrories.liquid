@@ -1,0 +1,162 @@
+<style>
+    .accessories-wrap{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+}
+
+.accessory-card{
+  flex: 0 0 calc(33.333% - 16px); /* 3 in a row */
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+
+.accessory-img img{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+.accessory-title{
+  margin-top:8px;
+  font-size:16px;
+  font-weight:600;
+}
+@media(max-width: 990px){
+  .accessory-card{ flex: 0 0 calc(50% - 16px); } /* 2 in row */
+}
+@media(max-width: 600px){
+  .accessory-card{ flex: 0 0 100%; } /* 1 in row */
+}
+
+</style>
+<h2 class="what_in_box_text h4">What's in the box</h2>
+{% assign accessories_list = product.metafields.custom.products_accessories.value %}
+
+{% if accessories_list != blank %}
+  <div class="accessories-wrap">
+    {% for acc in accessories_list %}
+      {%- comment -%}
+        acc already metaobject hota hai (list type)
+        agar kabhi blank aaye to skip
+      {%- endcomment -%}
+      {% if acc != blank %}
+        <div class="accessory-card">
+          {% if acc.accessories_image != blank %}
+            <div class="accessory-img">
+              <img
+                src="{{ acc.accessories_image | image_url: width: 600 }}"
+                alt="{{ acc.accessories_name | escape }}"
+                loading="lazy"
+                width="300"
+                height="300"
+              >
+            </div>
+          {% endif %}
+
+          {% if acc.accessories_name != blank %}
+            <div class="accessory-title">
+              {{ acc.accessories_name }}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product accessroies",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "horizontal_alignment",
+      "label": "t:settings.alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "t:options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        },
+        {
+          "value": "flex-end",
+          "label": "t:options.right"
+        },
+        {
+          "value": "space-between",
+          "label": "t:options.space_between"
+        }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "t:settings.left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "t:settings.right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product accessroies"
+        }
+  ]
+}
+{% endschema %}

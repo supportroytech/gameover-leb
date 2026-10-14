@@ -1,0 +1,793 @@
+<style>
+  .featured-media::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: {{ section.settings.overlay_color }};
+    opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    pointer-events: none;
+    z-index: 1;
+}
+button.button.button--icon svg {
+    min-width: 20px;
+}
+.collection-featured {
+    transition: transform 0.9s ease;
+    overflow:hidden;
+}
+
+.featured-media:hover {
+    transform: scale(1.03);
+    transition: transform 0.9s ease;
+}
+.featured-media {
+    transition: transform 0.9s ease;
+}
+
+.featured-collection-{{ section.id }} {
+  margin-top: {{ section.settings.margin_top_desktop }}px;
+  margin-bottom: {{ section.settings.margin_bottom_desktop }}px;
+}
+img.product-card-secondary-image:hover {
+    cursor: pointer;
+}
+button.button.button--icon {
+    transform: translate(-324px, 0px);
+}
+.featured-collection__wrapper {
+  max-width: 1440px;
+  display: flex;
+  margin: 0 auto;
+  padding: 0 20px;
+  gap: 24px;
+}
+.collection-featured {
+    position: sticky;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    margin-top: 4rem;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 800px;
+    background: #1a1a2e;
+}
+.featured-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.featured-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: {{ section.settings.image_opacity | divided_by: 100.0 }};
+}
+
+.featured-content {
+    transform: translate(-9%, -226%);
+    text-align: center;
+    padding: 20px;
+    z-index: 2;
+}
+.text-content-heading {
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 44px;
+  color: {{ section.settings.heading_color }};
+  margin-bottom: 10px;
+}
+
+.text-content-description {
+  font-size: 1rem;
+  color: {{ section.settings.description_color }};
+  margin-bottom: 20px;
+}
+
+.button--pill {
+    display: inline-block;
+    padding: 12px 32px;
+    background: #B500B5;
+    color: #ffffff;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.button--pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat({{ section.settings.products_per_row }}, 1fr);
+  gap: 24px;
+  margin-top: 5%;
+  width:100%;
+}
+.color-swatch {
+    border: 1px solid #343842;
+    border-radius: 50%;
+}
+h3.card-heading {
+    font-size: 16px;
+}
+.product-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card-media-wrapper {
+    position: relative;
+    padding-top: 100%;
+    background: #3A3E48;
+    border-radius: 12px;
+}
+
+.card-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s;
+}
+
+.product-card-featured-image { opacity: 1; }
+.product-card-secondary-image { position: absolute; top: 0; left: 0; opacity: 0; }
+{% comment %} .product-card:hover .product-card-featured-image { opacity: 0; }
+.product-card:hover .product-card-secondary-image { opacity: 1; } {% endcomment %}
+.card-badges {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+.sale-badge { background: #FF0000; color: #fff; }
+.new-badge { background: #00d4ff; color: #fff; }
+.preorder-badge { background: #ffa500; color: #fff; }
+.gift-badge {
+  background: #9b59b6;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  color: #fff;
+}
+.card-quick-add {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 10;
+}
+
+.product-card:hover .card-quick-add { opacity: 1; }
+
+.button--icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #C433C4;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.button--icon:hover { transform: scale(1.1); }
+
+.card-content {
+    padding: 16px;
+    display: flex;
+    text-align: center;
+    flex-direction: column;
+    gap: 10px;
+}
+.card-heading a {
+  color: {{ section.settings.product_title_color }};
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.card-heading a:hover { text-decoration: underline; }
+
+.card-price .price-item--sale { color: white; }
+.card-price .price-item--regular {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 16px;
+}
+.color-swatches { 
+  display: flex; 
+  justify-content: center; 
+  gap: 8px; 
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.color-swatch {
+  position: relative;
+  border: 1px solid #343842;
+  border-radius: 50%;
+}
+
+.color-swatch button {
+  width: 32px; 
+  height: 32px; 
+  border-radius: 50%;
+  border: 2px solid transparent; 
+  overflow: hidden; 
+  cursor: pointer; 
+  padding: 0; 
+  background: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.color-swatch img { 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+}
+.color-tooltip {
+  position: absolute;
+  top: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  color: #1a1a2e;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+.color-tooltip::before {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #fff;
+}
+
+.color-swatch:hover .color-tooltip {
+  opacity: 1;
+  top: -40px;
+}
+
+.slider-controller {
+  display: flex;
+  display:none;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+section#shopify-section-template--18457127747658__new_section_wraper_KxRANM {
+    background-color: #242833;
+}
+.nav-button {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: {{ section.settings.nav_button_bg }};
+  border: 2px solid {{ section.settings.nav_button_border }};
+  color: {{ section.settings.nav_button_color }};
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.nav-button:hover:not(:disabled) {
+  background: {{ section.settings.nav_button_hover_bg }};
+  transform: scale(1.1);
+}
+
+.nav-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+@media screen and (min-width: 1601px) {
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+ button.button.button--icon {
+    transform: translate(-140px, 0px);
+}
+}
+@media screen and (min-width: 1500px) and (max-width: 1600px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  button.button.button--icon {
+    transform: translate(-209px, 0px);
+}
+ 
+}
+@media screen and (min-width: 1201px) and (max-width: 1499px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  button.button.button--icon {
+    transform: translate(-312px, 0px);
+}
+}
+
+@media (max-width: 1200px) {
+  .featured-collection__wrapper { 
+    flex-direction: column; 
+  }
+
+  .collection-featured { 
+    display: none; 
+    width: 100%; 
+    margin: 0; 
+  }
+
+  .product-grid {
+    width: 100%;
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+
+@media (max-width: 768px) {
+    .card-quick-add {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    z-index: 200 !important;
+  }
+button.button.button--icon {
+    transform: translate(-191px, 0px);
+}
+  .product-card,
+  .card-media-wrapper {
+    overflow: visible !important;
+  }
+  .product-grid { display: flex; overflow-x: auto; gap: 16px; scroll-snap-type: x mandatory; padding: 10px 0; }
+  .product-card { min-width: 85%; scroll-snap-align: start; margin: 0; }
+  .card-media-wrapper { padding-top: 100%; }
+  .collection-featured { display: none; }
+  .slider-controller { display: none; }
+  .color-tooltip {
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+    .card-quick-add {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    right: 10px !important;
+    bottom: 10px !important;
+    z-index: 99 !important;
+  }
+}
+</style>
+
+<div class="featured-collection featured-collection-{{ section.id }} color-{{ section.settings.color_scheme }}">
+  <div class="featured-collection__wrapper">
+
+    {% if section.settings.show_featured_banner %}
+    <div class="collection-featured">
+      {% if section.settings.featured_image %}
+      <div class="featured-media">
+        <img src="{{ section.settings.featured_image | image_url: width: 3000 }}" alt="{{ section.settings.heading }}" loading="lazy">
+      </div>
+      {% endif %}
+      <div class="featured-content">
+        {% if section.settings.heading != blank %}
+        <h2 class="text-content-heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+        {% if section.settings.description != blank %}
+        <div class="text-content-description">{{ section.settings.description }}</div>
+        {% endif %}
+        {% if section.settings.button_label != blank and section.settings.collection != blank %}
+        <a href="{{ collections[section.settings.collection].url }}" class="button button--pill">{{ section.settings.button_label }}</a>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if section.settings.collection != blank %}
+      {% assign collection = collections[section.settings.collection] %}
+      <div class="product-grid" id="product-grid-{{ section.id }}">
+        {% for product in collection.products limit: section.settings.products_to_show %}
+        <div class="product-card">
+          <div class="card-media-wrapper">
+            <div class="card-media">
+              {% if product.featured_image %}
+              <img class="product-card-featured-image" src="{{ product.featured_image | image_url: width: 2000 }}" alt="{{ product.title }}" loading="lazy">
+              {% endif %}
+              {% if product.images[1] %}
+              <img class="product-card-secondary-image" src="{{ product.images[1] | image_url: width: 2000 }}" alt="{{ product.title }}" loading="lazy">
+              {% endif %}
+            </div>
+
+            <div class="card-badges">
+              {% if product.compare_at_price > product.price %}<span class="badge sale-badge">Sale!</span>{% endif %}
+              {% if product.tags contains 'new' %}<span class="badge new-badge">New!</span>{% endif %}
+              {% if product.tags contains 'preorder' %}<span class="badge preorder-badge">Pre-order</span>{% endif %}
+              {% if product.tags contains 'gift' %}
+              <span class="badge gift-badge">🎁</span>
+              {% endif %}
+            </div>
+
+            {% if section.settings.show_quick_view %}
+            <div class="card-quick-add">
+              <a href="" class="anchor"><button type="button" class="button button--icon" aria-label="Quick view {{ product.title }}"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" x="0" y="0" viewBox="0 0 128 128" style="enable-background:new 0 0 512 512" xml:space="preserve" class=""><g><path d="M64 104C22.127 104 1.367 67.496.504 65.943a4 4 0 0 1 0-3.887C1.367 60.504 22.127 24 64 24s62.633 36.504 63.496 38.057a4 4 0 0 1 0 3.887C126.633 67.496 105.873 104 64 104zM8.707 63.994C13.465 71.205 32.146 96 64 96c31.955 0 50.553-24.775 55.293-31.994C114.535 56.795 95.854 32 64 32 32.045 32 13.447 56.775 8.707 63.994zM64 88c-13.234 0-24-10.766-24-24s10.766-24 24-24 24 10.766 24 24-10.766 24-24 24zm0-40c-8.822 0-16 7.178-16 16s7.178 16 16 16 16-7.178 16-16-7.178-16-16-16z" fill="#fff" opacity="1" data-original="#000000" class=""></path></g></svg></button></a>
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="card-content">
+            <h3 class="card-heading"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+            <div class="card-price">
+              {% if product.compare_at_price > product.price %}
+              <span class="price-item--sale">{{ product.price | money }}</span>
+              <span class="price-item--regular">{{ product.compare_at_price | money }}</span>
+              {% else %}
+              <span class="price-item--regular">{{ product.price | money }}</span>
+              {% endif %}
+            </div>
+
+            {% if section.settings.show_color_swatches %}
+              {% for option in product.options_with_values %}
+                {% if option.name == 'Color' or option.name == 'Colour' %}
+                <div class="color-swatches">
+                  {% for value in option.values limit:4 %}
+                  {% assign variant = product.variants | where: 'option1', value | first %}
+                  {% if variant and variant.featured_image %}
+                  <div class="color-swatch">
+                    <button aria-label="{{ value }}">
+                      <img src="{{ variant.featured_image | image_url: width: 100 }}" alt="{{ value }}" loading="lazy">
+                    </button>
+                    <span class="color-tooltip">{{ value }}</span>
+                  </div>
+                  {% endif %}
+                  {% endfor %}
+                </div>
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% if section.settings.show_navigation %}
+      <div class="slider-controller">
+        <button class="nav-button nav-button--prev" aria-label="Previous">◀️</button>
+        <button class="nav-button nav-button--next" aria-label="Next">▶️</button>
+      </div>
+      {% endif %}
+
+    {% else %}
+    <div style="text-align: center; padding: 60px 20px;">
+      <p style="font-size:1.2rem; color:#666;">Select a collection to display products</p>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+
+
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "tag": "section",
+  "class": "Featuredsection",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Featured Banner"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_featured_banner",
+      "label": "Show featured banner",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image",
+      "label": "Featured image"
+    },
+    {
+      "type": "range",
+      "id": "image_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Image opacity",
+      "default": 50
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Level Up with Fan Favorites"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Featured Collection"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "View all"
+    },
+    {
+      "type": "header",
+      "content": "Collection"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "label": "Maximum products to show",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "products_per_row",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "label": "Products per row (desktop)",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Product Card Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_view",
+      "label": "Show quick view button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_color_swatches",
+      "label": "Show color swatches",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation",
+      "label": "Show navigation arrows",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color",
+      "id": "collection_bg_color",
+      "label": "Collection banner background",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button background",
+      "default": "#ff3366"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card background",
+      "default": "#2a2a3e"
+    },
+    {
+      "type": "color",
+      "id": "card_image_bg",
+      "label": "Card image background",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "product_title_color",
+      "label": "Product title",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "swatch_border_color",
+      "label": "Swatch border (hover)",
+      "default": "#ff3366"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_bg",
+      "label": "Navigation button background",
+      "default": "#2a2a3e"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_border",
+      "label": "Navigation button border",
+      "default": "#444466"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_color",
+      "label": "Navigation button icon",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_hover_bg",
+      "label": "Navigation button hover",
+      "default": "#ff3366"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin top (mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin bottom (mobile)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin top (desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin bottom (desktop)",
+      "default": 80
+    },
+    {
+  "type": "color",
+  "id": "overlay_color",
+  "label": "Overlay Color",
+  "default": "#000000"
+},
+{
+  "type": "range",
+  "id": "overlay_opacity",
+  "min": 0,
+  "max": 100,
+  "step": 5,
+  "unit": "%",
+  "label": "Overlay Opacity",
+  "default": 40
+}
+
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection2",
+      "category": "Collection"
+    }
+  ]
+}
+{% endschema %}
+<script>
+  (function() {
+    const grid = document.getElementById('product-grid-{{ section.id }}');
+    const prevBtn = document.querySelector('.featured-collection-{{ section.id }} .nav-button--prev');
+    const nextBtn = document.querySelector('.featured-collection-{{ section.id }} .nav-button--next');
+    
+    if (grid && prevBtn && nextBtn) {
+      let scrollAmount = 0;
+      
+      nextBtn.addEventListener('click', () => {
+        grid.scrollBy({ left: 300, behavior: 'smooth' });
+      });
+      
+      prevBtn.addEventListener('click', () => {
+        grid.scrollBy({ left: -300, behavior: 'smooth' });
+      });
+      grid.addEventListener('scroll', () => {
+        prevBtn.disabled = grid.scrollLeft <= 0;
+        nextBtn.disabled = grid.scrollLeft >= (grid.scrollWidth - grid.clientWidth);
+      });
+    }
+  })();
+</script>

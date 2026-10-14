@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product · Game Over</title>
+  <link rel="icon" href="assets/mark.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="product">
+  <div class="announcement"><button type="button" data-announce-prev aria-label="Previous">‹</button><p data-announce></p><button type="button" data-announce-next aria-label="Next">›</button></div>
+  <header class="site-header">
+    <button class="icon-btn" type="button" data-open-menu aria-label="Menu">☰</button>
+    <a href="index.html"><img class="logo" src="assets/logo.png" alt="Game Over"></a>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-open-search aria-label="Search">⌕</button>
+      <button class="icon-btn" type="button" data-open-cart aria-label="Cart">👜</button>
+      <span class="cart-count" data-cart-count>0</span>
+    </div>
+  </header>
+  <main class="section"><div class="wrap product-layout" data-product></div></main>
+  <footer class="site-footer"><div class="wrap legal"><a href="index.html">Game Over</a><a href="page.html?name=contact">Contact</a></div></footer>
+  <div class="drawer" data-drawer-menu data-close><div class="panel menu"><button type="button" data-close-button>Close</button><div data-menu></div></div></div>
+  <div class="drawer" data-drawer-cart data-close><div class="panel right"><button type="button" data-close-button>Close</button><h2>Your cart</h2><div data-cart-lines></div><p>Total <strong data-cart-total>$0.00</strong></p></div></div>
+  <div class="search-modal" data-search data-close><div class="search-box"><h2>Search our store</h2><input data-search-input placeholder="Search products..."><div data-search-results></div></div></div>
+  <script src="app.js"></script>
+</body>
+</html>

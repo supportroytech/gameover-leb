@@ -1,0 +1,432 @@
+<!doctype html>
+<html
+  class="no-js{% if request.design_mode %} shopify-design-mode{% endif %}"
+  lang="{{ request.locale.iso_code }}"
+>
+  <head>
+    {%- if settings.favicon != blank -%}
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
+      >
+    {%- endif -%}
+
+    {% comment %} This a way to wait for main content to load when navigating to a new page so that the view transitions can work consistently {% endcomment %}
+    <link
+      rel="expect"
+      href="#MainContent"
+      blocking="render"
+      id="view-transition-render-blocker"
+    >
+
+    {%- render 'meta-tags' -%}
+    {%- render 'stylesheets' -%}
+    {%- render 'fonts' -%}
+    {%- render 'scripts' -%}
+    {%- render 'theme-styles-variables' -%}
+    {%- render 'color-schemes' -%}
+
+    {% if request.design_mode %}
+      {%- render 'theme-editor' -%}
+    {% endif %}
+
+    {{ content_for_header }}
+
+
+  </head>
+
+  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
+    {% if request.page_type == 'index' %}
+   <!-- BEGIN: GAME OVER Logo Loader (PS Boot + Dot Collision + Merge) -->
+<div id="page-loader" aria-hidden="true">
+  <div class="boot-stage">
+    <!-- Dot collision layer (behind logo) -->
+    <div class="collision-layer" aria-hidden="true">
+      <span class="dot dot-left"></span>
+      <span class="dot dot-right"></span>
+      <span class="flash"></span>
+      <span class="spark spark-1"></span>
+      <span class="spark spark-2"></span>
+      <span class="spark spark-3"></span>
+      <span class="spark spark-4"></span>
+    </div>
+
+    <!-- Your logo -->
+    <img
+      id="loader-logo"
+      src="https://cdn.shopify.com/s/files/1/0651/1742/1655/files/Screenshot_2025-11-29_215404-removebg-preview.png?v=1766920584"
+      alt="GAME OVER"
+      loading="eager"
+    />
+  </div>
+</div>
+
+ <style>
+  #MainContent {
+  opacity: 1 !important;
+  transition: none !important;
+}
+
+
+  /* Crossfade merge: hide site content while booting */
+  html.is-booting #MainContent { opacity: 0; }
+  #MainContent { opacity: 1; transition: opacity .60s ease; }
+  
+  /* ... rest of your existing styles ... */
+
+
+  /* Fullscreen boot overlay */
+  #page-loader{
+    position: fixed;
+    inset: 0;
+    background: #000000;
+background: radial-gradient(1200px 600px at 50% 55%, #070a18 0%, #02030b 55%, #000 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+    opacity: 1;
+    transition: opacity .55s ease;
+    overflow: hidden;
+  }
+
+  /* CRT scanlines */
+  #page-loader::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.035) 0px,
+      rgba(255,255,255,0.035) 1px,
+      rgba(0,0,0,0) 3px,
+      rgba(0,0,0,0) 6px
+    );
+    opacity: .18;
+    pointer-events:none;
+    mix-blend-mode: overlay;
+  }
+
+  /* Boot sweep (screen “wake up”) */
+  #page-loader::after{
+    content:"";
+    position:absolute;
+    left:-20%;
+    top:0;
+    width: 35%;
+    height: 100%;
+    background: linear-gradient(to right,
+      rgba(0,0,0,0) 0%,
+      rgba(255,255,255,0.10) 40%,
+      rgba(255,255,255,0.22) 50%,
+      rgba(255,255,255,0.10) 60%,
+      rgba(0,0,0,0) 100%
+    );
+    opacity: 0;
+    transform: skewX(-18deg);
+    animation: sweep 900ms ease forwards;
+    animation-delay: 140ms;
+    pointer-events:none;
+  }
+
+  @keyframes sweep{
+    0%   { transform: translateX(-30%) skewX(-18deg); opacity: 0; }
+    20%  { opacity: .55; }
+    55%  { opacity: .25; }
+    100% { transform: translateX(420%) skewX(-18deg); opacity: 0; }
+  }
+
+  /* Stage wrapper */
+  .boot-stage{
+    position: relative;
+    width: min(620px, 92vw);
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Collision layer */
+  .collision-layer{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    pointer-events:none;
+    filter: drop-shadow(0 0 22px rgba(184,69,255,.22)) drop-shadow(0 0 18px rgba(57,255,20,.18));
+  }
+
+  .dot{
+    position:absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    box-shadow: 0 0 14px currentColor, 0 0 30px currentColor;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+  }
+
+  /* Neon colors */
+  .dot-left{
+    left: 12%;
+    background: #39ff14;
+    color: #39ff14;
+    animation: dotLeft 950ms cubic-bezier(.2,.9,.2,1) forwards;
+    animation-delay: 260ms;
+  }
+  .dot-right{
+    right: 12%;
+    background: #b845ff;
+    color: #b845ff;
+    animation: dotRight 950ms cubic-bezier(.2,.9,.2,1) forwards;
+    animation-delay: 260ms;
+  }
+
+  @keyframes dotLeft{
+    0%   { left: 12%; opacity: 0; transform: translateY(-50%) scale(1); }
+    10%  { opacity: 1; }
+    70%  { left: 50%; transform: translate(-50%, -50%) scale(1.15); }
+    100% { left: 50%; opacity: 0; transform: translate(-50%, -50%) scale(1.7); filter: blur(2px); }
+  }
+  @keyframes dotRight{
+    0%   { right: 12%; opacity: 0; transform: translateY(-50%) scale(1); }
+    10%  { opacity: 1; }
+    70%  { right: 50%; transform: translate(50%, -50%) scale(1.15); }
+    100% { right: 50%; opacity: 0; transform: translate(50%, -50%) scale(1.7); filter: blur(2px); }
+  }
+
+  /* Collision flash */
+  .flash{
+    position:absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.95);
+    box-shadow: 0 0 35px rgba(255,255,255,.85), 0 0 70px rgba(255,255,255,.45);
+    opacity: 0;
+    animation: flash 420ms ease-out forwards;
+    animation-delay: 890ms;
+  }
+  @keyframes flash{
+    0%   { opacity: 0; transform: scale(.6); }
+    20%  { opacity: 1; transform: scale(3.6); }
+    100% { opacity: 0; transform: scale(7.5); }
+  }
+
+  /* Sparks */
+  .spark{
+    position:absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.9);
+    opacity: 0;
+    box-shadow: 0 0 18px rgba(255,255,255,.7);
+    animation: spark 520ms ease-out forwards;
+    animation-delay: 900ms;
+  }
+  .spark-1{ --dx: -34px; --dy: -26px; }
+  .spark-2{ --dx:  38px; --dy: -18px; }
+  .spark-3{ --dx: -22px; --dy:  34px; }
+  .spark-4{ --dx:  30px; --dy:  30px; }
+
+  @keyframes spark{
+    0%   { opacity: 0; transform: translate(0,0) scale(.9); }
+    15%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.4); }
+  }
+
+  /* Logo: boot-in (ends CRISP) */
+  #loader-logo{
+    position: relative;
+    z-index: 2;
+    width: min(460px, 80vw);
+    height: auto;
+        mix-blend-mode: screen;
+    opacity: 0;
+    transform: translateY(10px) scale(.82);
+    filter: blur(12px)
+      drop-shadow(0 0 10px rgba(184,69,255,.14))
+      drop-shadow(0 0 8px rgba(57,255,20,.10));
+    will-change: transform, opacity, filter;
+  }
+
+  .logo-boot-in{
+    animation: bootIn 1200ms cubic-bezier(.2,.9,.2,1) forwards;
+    animation-delay: 780ms;
+  }
+
+  @keyframes bootIn{
+    0%{
+      opacity: 0;
+      transform: translateY(10px) scale(.80);
+      filter: blur(12px)
+        drop-shadow(0 0 10px rgba(184,69,255,.12))
+        drop-shadow(0 0 8px rgba(57,255,20,.10));
+    }
+    55%{
+      opacity: 1;
+      transform: translateY(0) scale(1.06);
+      filter: blur(0px)
+        drop-shadow(0 0 34px rgba(184,69,255,.40))
+        drop-shadow(0 0 26px rgba(57,255,20,.30));
+    }
+    100%{
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0px)
+        drop-shadow(0 0 22px rgba(184,69,255,.28))
+        drop-shadow(0 0 18px rgba(57,255,20,.20));
+    }
+  }
+
+  @media (max-width: 480px){
+    .boot-stage{ height: 220px; }
+    #loader-logo{ width: min(330px, 86vw); }
+    .dot{ width: 12px; height: 12px; }
+  }
+  /* Fix white box on mobile */
+html, body {
+  background-color: #000000;
+}
+
+html.is-booting #MainContent {
+  opacity: 0;
+  visibility: hidden;
+}
+</style>
+
+<script>
+  (function () {
+    var loader = document.getElementById("page-loader");
+    var logo = document.getElementById("loader-logo");
+    var html = document.documentElement;
+    if (!loader || !logo) return;
+
+    // Merge effect: hide site until we remove loader
+    html.classList.add("is-booting");
+
+    // Kick off boot-in animation
+    requestAnimationFrame(function () {
+      logo.classList.add("logo-boot-in");
+    });
+
+    function hideLoader() {
+      // Force crisp final state (prevents any blur leftovers)
+      logo.style.filter =
+        "blur(0px) drop-shadow(0 0 22px rgba(184,69,255,.28)) drop-shadow(0 0 18px rgba(57,255,20,.20))";
+
+      // Crossfade the website in while loader fades out
+      html.classList.remove("is-booting");
+      loader.style.opacity = "0";
+      loader.style.pointerEvents = "none";
+
+      setTimeout(function () { loader.remove(); }, 650);
+    }
+
+    window.addEventListener("load", function () {
+      // Time includes collision + boot-in + short settle
+      setTimeout(hideLoader, 2400);
+    });
+
+    // Safety fallback
+    setTimeout(hideLoader, 6500);
+  })();
+</script>
+<!-- END: GAME OVER Logo Loader (PS Boot + Dot Collision + Merge) -->
+{% endif %}
+
+
+
+    {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
+    <div id="header-group">
+      {% sections 'header-group' %}
+    </div>
+
+    <script
+      src="{{ 'critical.js' | asset_url }}"
+      type="module"
+      async
+      blocking="render"
+    ></script>
+
+    <main
+      id="MainContent"
+      class="content-for-layout"
+      role="main"
+      data-page-transition-enabled="{{ settings.page_transition_enabled }}"
+      data-product-transition="{{ settings.transition_to_main_product }}"
+      data-template="{{ template }}"
+    >
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {% render 'search-modal' %}
+
+    {% if settings.quick_add or settings.mobile_quick_add %}
+      {% render 'quick-add-modal' %}
+    {% endif %}
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Try common drawer containers (works across many themes)
+  const drawer =
+    document.querySelector('.menu-drawer') ||
+    document.querySelector('#MenuDrawer') ||
+    document.querySelector('.mobile-nav') ||
+    document.querySelector('.drawer') ||
+    document.querySelector('.drawer__content');
+
+  if (!drawer) return;
+
+  // Find list items that contain a nested <ul> (subcategories)
+  const itemsWithSub = drawer.querySelectorAll('li');
+
+  itemsWithSub.forEach(li => {
+    const submenu = li.querySelector(':scope > ul');
+    if (!submenu) return;
+
+    // Mark submenu for CSS control
+    submenu.classList.add('js-submenu');
+
+    // Find the main clickable element (usually the first <a>)
+    const link = li.querySelector(':scope > a') || li.querySelector('a');
+    if (!link) return;
+
+    // Prevent double toggle injection
+    if (li.querySelector(':scope > .js-menu-toggle')) return;
+
+    // Create an arrow toggle button
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'js-menu-toggle';
+    btn.setAttribute('aria-label', 'Toggle submenu');
+    btn.innerHTML = '<span>▾</span>';
+
+    // Place the arrow after the link (same row)
+    // Ensure the LI uses flex so arrow sits right without breaking your style
+    const currentDisplay = getComputedStyle(li).display;
+    if (currentDisplay === 'list-item') {
+      li.style.display = 'flex';
+      li.style.alignItems = 'center';
+    }
+
+    li.insertBefore(btn, submenu);
+
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const open = submenu.classList.toggle('is-open');
+      btn.classList.toggle('is-open', open);
+    });
+  });
+});
+</script>
+{{ 'accordion-custom.js' | asset_url | script_tag }}
+  </body>
+</html> 

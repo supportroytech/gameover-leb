@@ -1,0 +1,430 @@
+{% style %}
+  .collection-breadcrumb-custom {
+    position: relative;
+    padding: {{ block.settings.padding_top }}px 0 {{ block.settings.padding_bottom }}px;
+    background-color: {{ block.settings.background_color }};
+    overflow: hidden;
+  }
+
+  .collection-breadcrumb-background-custom {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .collection-breadcrumb-background-custom img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .collection-breadcrumb-overlay-custom {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: {{ block.settings.overlay_color }};
+    opacity: {{ block.settings.overlay_opacity | divided_by: 100.0 }};
+    z-index: 1;
+  }
+
+  .collection-breadcrumb-container-custom {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .collection-breadcrumb-list-custom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: {{ block.settings.spacing }}px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: {{ block.settings.font_size }}px;
+  }
+
+  .collection-breadcrumb-item-custom {
+    display: flex;
+    align-items: center;
+    gap: {{ block.settings.spacing }}px;
+  }
+
+  .collection-breadcrumb-link-custom {
+    color: {{ block.settings.link_color }};
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .collection-breadcrumb-link-custom:hover {
+    color: {{ block.settings.link_hover_color }};
+    text-decoration: {{ block.settings.hover_underline }};
+  }
+
+  .collection-breadcrumb-separator-custom {
+    color: {{ block.settings.separator_color }};
+    user-select: none;
+  }
+
+  .collection-breadcrumb-current-custom {
+    color: {{ block.settings.current_color }};
+        text-transform: capitalize;
+    font-weight: 600;
+  }
+
+  .collection-breadcrumb-home-icon-custom {
+    width: {{ block.settings.font_size }}px;
+    height: {{ block.settings.font_size }}px;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .collection-breadcrumb-home-icon-custom svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+
+  @media screen and (max-width: 749px) {
+    .collection-breadcrumb-custom {
+      padding: {{ block.settings.padding_top | times: 0.7 }}px 0 {{ block.settings.padding_bottom | times: 0.7 }}px;
+    }
+
+    .collection-breadcrumb-list-custom {
+      font-size: {{ block.settings.font_size | times: 0.9 }}px;
+    }
+  }
+{% endstyle %}
+
+<nav class="collection-breadcrumb-custom" aria-label="Breadcrumb" {{ block.shopify_attributes }}>
+  {% if block.settings.background_image %}
+    <div class="collection-breadcrumb-background-custom">
+      <img
+        src="{{ block.settings.background_image | image_url: width: 2000 }}"
+        alt="{{ block.settings.background_image.alt | escape }}"
+        loading="lazy"
+        width="{{ block.settings.background_image.width }}"
+        height="{{ block.settings.background_image.height }}"
+      >
+    </div>
+    <div class="collection-breadcrumb-overlay-custom"></div>
+  {% endif %}
+
+  <div class="collection-breadcrumb-container-custom">
+    <ol class="collection-breadcrumb-list-custom">
+      <li class="collection-breadcrumb-item-custom">
+        <a href="/" class="collection-breadcrumb-link-custom" aria-label="Home">
+          {% if block.settings.show_home_icon %}
+            <span class="collection-breadcrumb-home-icon-custom">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </span>
+          {% else %}
+            {{ block.settings.home_text }}
+          {% endif %}
+        </a>
+      </li>
+
+      {% if template.name == 'collection' and collection %}
+        {% if block.settings.show_all_collections %}
+          <li class="collection-breadcrumb-item-custom">
+            <span class="collection-breadcrumb-separator-custom" aria-hidden="true">{{ block.settings.separator }}</span>
+            <a href="/collections" class="collection-breadcrumb-link-custom">Collections</a>
+          </li>
+        {% endif %}
+        <li class="collection-breadcrumb-item-custom">
+          <span class="collection-breadcrumb-separator-custom" aria-hidden="true">{{ block.settings.separator }}</span>
+          <span class="collection-breadcrumb-current-custom" aria-current="page">{{ collection.title }}</span>
+        </li>
+
+      {% elsif template.name == 'product' and product %}
+        {% if collection %}
+          {% if block.settings.show_all_collections %}
+            <li class="collection-breadcrumb-item-custom">
+              <span class="collection-breadcrumb-separator-custom" aria-hidden="true">{{ block.settings.separator }}</span>
+              <a href="/collections" class="collection-breadcrumb-link-custom">Collections</a>
+            </li>
+          {% endif %}
+          <li class="collection-breadcrumb-item-custom">
+            <span class="collection-breadcrumb-separator-custom" aria-hidden="true">{{ block.settings.separator }}</span>
+            <a href="{{ collection.url }}" class="collection-breadcrumb-link-custom">{{ collection.title }}</a>
+          </li>
+        {% elsif product.collections.size > 0 %}
+          {% assign first_collection = product.collections.first %}
+          {% if block.settings.show_all_collections %}
+            <li class="collection-breadcrumb-item-custom">
+              <span class="collection-breadcrumb-separator-custom" aria-hidden="true">{{ block.settings.separator }}</span>
+              <a href="/collections" class="collection-breadcrumb-link-custom">Collections</a>
+            </li>
+          {% endif %}
+          <li class="collection-breadcrumb-item-custom">
+            <span class="collection-breadcrumb-separator-custom" aria-hidden="true">{{ block.settings.separator }}</span>
+            <a href="{{ first_collection.url }}" class="collection-breadcrumb-link-custom">{{ first_collection.title }}</a>
+          </li>
+        {% endif %}
+        <li class="collection-breadcrumb-item-custom">
+          <span class="collection-breadcrumb-separator-custom" aria-hidden="true">{{ block.settings.separator }}</span>
+          <span class="collection-breadcrumb-current-custom" aria-current="page">{{ product.title }}</span>
+        </li>
+
+      {% elsif template.name == 'page' and page %}
+        <li class="collection-breadcrumb-item-custom">
+          <span class="collection-breadcrumb-separator-custom" aria-hidden="true">{{ block.settings.separator }}</span>
+          <span class="collection-breadcrumb-current-custom" aria-current="page">{{ page.title }}</span>
+        </li>
+
+      {% elsif template.name == 'blog' and blog %}
+        <li class="collection-breadcrumb-item-custom">
+          <span class="collection-breadcrumb-separator-custom" aria-hidden="true">{{ block.settings.separator }}</span>
+          <span class="collection-breadcrumb-current-custom" aria-current="page">{{ blog.title }}</span>
+        </li>
+
+      {% elsif template.name == 'article' and article %}
+        <li class="collection-breadcrumb-item-custom">
+          <span class="collection-breadcrumb-separator-custom" aria-hidden="true">{{ block.settings.separator }}</span>
+          <a href="{{ blog.url }}" class="collection-breadcrumb-link-custom">{{ blog.title }}</a>
+        </li>
+        <li class="collection-breadcrumb-item-custom">
+          <span class="collection-breadcrumb-separator-custom" aria-hidden="true">{{ block.settings.separator }}</span>
+          <span class="collection-breadcrumb-current-custom" aria-current="page">{{ article.title }}</span>
+        </li>
+
+      {% elsif template.name == 'cart' %}
+        <li class="collection-breadcrumb-item-custom">
+          <span class="collection-breadcrumb-separator-custom" aria-hidden="true">{{ block.settings.separator }}</span>
+          <span class="collection-breadcrumb-current-custom" aria-current="page">Cart</span>
+        </li>
+
+      {% elsif template.name == 'search' %}
+        <li class="collection-breadcrumb-item-custom">
+          <span class="collection-breadcrumb-separator-custom" aria-hidden="true">{{ block.settings.separator }}</span>
+          <span class="collection-breadcrumb-current-custom" aria-current="page">Search</span>
+        </li>
+
+      {% elsif template.name == 'account' %}
+        <li class="collection-breadcrumb-item-custom">
+          <span class="collection-breadcrumb-separator-custom" aria-hidden="true">{{ block.settings.separator }}</span>
+          <span class="collection-breadcrumb-current-custom" aria-current="page">Account</span>
+        </li>
+
+      {% elsif template.name == '404' %}
+        <li class="collection-breadcrumb-item-custom">
+          <span class="collection-breadcrumb-separator-custom" aria-hidden="true">{{ block.settings.separator }}</span>
+          <span class="collection-breadcrumb-current-custom" aria-current="page">Page not found</span>
+        </li>
+      {% endif %}
+    </ol>
+  </div>
+</nav>
+
+{% schema %}
+{
+  "name": "Breadcrumb",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay opacity",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Home link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_home_icon",
+      "label": "Show home icon",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "home_text",
+      "label": "Home text",
+      "default": "Home"
+    },
+    {
+      "type": "header",
+      "content": "Collections"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_all_collections",
+      "label": "Show 'Collections' link",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Separator"
+    },
+    {
+      "type": "select",
+      "id": "separator",
+      "label": "Separator style",
+      "options": [
+        {
+          "value": "/",
+          "label": "Slash /"
+        },
+        {
+          "value": ">",
+          "label": "Greater than >"
+        },
+        {
+          "value": "›",
+          "label": "Single angle ›"
+        },
+        {
+          "value": "»",
+          "label": "Double angle »"
+        },
+        {
+          "value": "•",
+          "label": "Bullet •"
+        },
+        {
+          "value": "|",
+          "label": "Pipe |"
+        }
+      ],
+      "default": "/"
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Spacing",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 10,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "link_hover_color",
+      "label": "Link hover",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "current_color",
+      "label": "Current page",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "separator_color",
+      "label": "Separator",
+      "default": "#999999"
+    },
+    {
+      "type": "header",
+      "content": "Hover effect"
+    },
+    {
+      "type": "select",
+      "id": "hover_underline",
+      "label": "Hover underline",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "underline",
+          "label": "Underline"
+        }
+      ],
+      "default": "underline"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 20
+    }
+  ],
+  "presets": [
+    {
+      "name": "Breadcrumb"
+    }
+  ]
+}
+{% endschema %}

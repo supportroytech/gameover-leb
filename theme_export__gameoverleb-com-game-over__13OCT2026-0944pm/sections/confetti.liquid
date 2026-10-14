@@ -1,0 +1,213 @@
+{%- comment -%}
+  Shopify Section: Confetti
+  Paste this entire file into sections/confetti.liquid
+  Then add the section to a template.
+{%- endcomment -%}
+
+<style>
+  .section-confetti-trigger {
+    {% comment %} min-height: 1px; /* important so IntersectionObserver can detect it */ {% endcomment %}
+    position: relative;
+  }
+  .section-confetti-trigger custom-confetti {
+    display: block;
+    {% comment %} min-height: 2rem; /* gives the trigger a real box */ {% endcomment %}
+  }
+
+  /* Theme editor preview */
+  .section-confetti-trigger.design-mode {
+    height: auto;
+  }
+  .section-confetti-trigger.design-mode custom-confetti {
+    padding-block: 1rem;
+    padding-inline: 0;
+    background: rgba(var(--color-foreground), 0.05);
+    opacity: 0.75;
+    text-align: center;
+    font-weight: var(--font-body-weight-bold);
+  }
+</style>
+
+<div class="section-confetti-trigger {% if request.design_mode %}design-mode{% endif %}">
+  <custom-confetti
+    class="no-js-hidden"
+    aria-hidden="true"
+    data-trigger-position="{{ section.settings.trigger_position }}"
+    data-effect="{{ section.settings.effect }}"
+    {% if section.settings.trigger_once %}data-trigger-once{% endif %}
+  >
+    {% if request.design_mode %}
+      Confetti trigger (design mode)
+    {% endif %}
+  </custom-confetti>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@latest/dist/confetti.browser.min.js" defer></script>
+
+<script>
+  (function () {
+    // Wait until canvas-confetti is available
+    function onReady(cb) {
+      if (window.confetti) return cb();
+      const i = setInterval(() => {
+        if (window.confetti) {
+          clearInterval(i);
+          cb();
+        }
+      }, 50);
+    }
+
+    onReady(() => {
+      const confettiEffects = {
+        cannon() {
+          confetti({
+            particleCount: 90,
+            spread: 65,
+            startVelocity: 45,
+            ticks: 220,
+            origin: { y: 0.8 }
+          });
+        },
+
+        firework() {
+          const duration = 900;
+          const end = Date.now() + duration;
+
+          (function frame() {
+            confetti({
+              particleCount: 7,
+              angle: 60,
+              spread: 60,
+              startVelocity: 55,
+              origin: { x: 0, y: 0.65 }
+            });
+            confetti({
+              particleCount: 7,
+              angle: 120,
+              spread: 60,
+              startVelocity: 55,
+              origin: { x: 1, y: 0.65 }
+            });
+
+            if (Date.now() < end) requestAnimationFrame(frame);
+          })();
+        },
+
+        fallingRibbons() {
+          confetti({
+            particleCount: 140,
+            spread: 100,
+            startVelocity: 20,
+            gravity: 1.2,
+            ticks: 320,
+            origin: { y: 0 }
+          });
+        },
+
+        schoolPride() {
+          confetti({
+            particleCount: 110,
+            spread: 70,
+            startVelocity: 40,
+            origin: { x: 0.1, y: 0.6 }
+          });
+          confetti({
+            particleCount: 110,
+            spread: 70,
+            startVelocity: 40,
+            origin: { x: 0.9, y: 0.6 }
+          });
+        }
+      };
+
+      if (!customElements.get("custom-confetti")) {
+        customElements.define(
+          "custom-confetti",
+          class extends HTMLElement {
+            constructor() {
+              super();
+
+              const triggerTiming =
+                this.getAttribute("data-trigger-position") || "center";
+              const effect = this.getAttribute("data-effect") || "cannon";
+              const triggerOnce = this.hasAttribute("data-trigger-once");
+
+              let rootMargin;
+              if (triggerTiming === "bottom") rootMargin = "-90% 0px 0px 0px";
+              else if (triggerTiming === "top") rootMargin = "0px 0px -90% 0px";
+              else rootMargin = "-45% 0px -45% 0px";
+
+              this._observer = new IntersectionObserver(
+                (entries, observer) => {
+                  if (entries[0].isIntersecting) {
+                    this.triggerEffect(effect);
+                    if (triggerOnce) observer.disconnect();
+                  }
+                },
+                { root: null, rootMargin, threshold: 0 }
+              );
+
+              this._observer.observe(this);
+            }
+
+            disconnectedCallback() {
+              if (this._observer) this._observer.disconnect();
+            }
+
+            triggerEffect(effect = "cannon") {
+              if (!window.confetti) return;
+
+              if (effect === "falling-ribbons")
+                confettiEffects.fallingRibbons();
+              else if (effect === "firework") confettiEffects.firework();
+              else if (effect === "school-pride") confettiEffects.schoolPride();
+              else confettiEffects.cannon();
+            }
+          }
+        );
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Confetti",
+  "settings": [
+    {
+      "type": "select",
+      "id": "effect",
+      "label": "Effect",
+      "default": "cannon",
+      "options": [
+        { "value": "cannon", "label": "Cannon" },
+        { "value": "firework", "label": "Firework" },
+        { "value": "falling-ribbons", "label": "Falling ribbons" },
+        { "value": "school-pride", "label": "School pride (sides)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "trigger_position",
+      "label": "Trigger position",
+      "default": "center",
+      "options": [
+        { "value": "top", "label": "Top of viewport" },
+        { "value": "center", "label": "Center of viewport" },
+        { "value": "bottom", "label": "Bottom of viewport" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "trigger_once",
+      "label": "Trigger only once",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Confetti"
+    }
+  ]
+}
+{% endschema %}

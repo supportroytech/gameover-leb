@@ -1,0 +1,368 @@
+<style>
+.left-image {
+  transition: transform 0.5s ease-in-out;
+  overflow:hidden;
+}
+.left-image img:hover {
+  transform: scale(1.05);
+   transition: transform 0.5s ease-in-out;
+   border-radius:0px;
+}
+.review-wrapper {
+  width: 100%;
+  margin-bottom: 25px;
+}
+.review-image-box {
+    border-radius: 6px;
+    margin-bottom: 18px;
+}
+.review-image-box img {
+  width: 100%;
+      border-radius: 6px;
+
+  display: block;
+}
+.review-content-box {
+  background: #1e2633;
+  padding: 20px 22px;
+  border-radius: 6px;
+}
+.stars {
+  font-size: 20px;
+  color: #ffd23f;
+  margin-bottom: 10px;
+}
+.review-text {
+  font-size: 16px;
+  color: #e5e7eb;
+  line-height: 1.6;
+}
+.review-author {
+  font-size: 14px;
+  margin-top: 8px;
+  color: #9ca3af;
+}
+.review-card {
+  border: none !important;
+  padding: 0 !important;
+}
+.marquee-wrapper {
+    height: 100%;
+}
+.marquee-content {
+  display: flex;
+  flex-direction: column;
+  animation: scrollUp 18s linear infinite;
+}
+.reverse .marquee-content {
+  animation: scrollDown 18s linear infinite;
+}
+@keyframes scrollUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+@keyframes scrollDown {
+  0% { transform: translateY(-50%); }
+  100% { transform: translateY(0); }
+}
+.gamer-reviews-section {
+  background: #111827;
+  padding: 60px 20px;
+  color: #fff;
+}
+.gamer-reviews-section .container {
+  max-width: 1400px;
+  margin: auto;
+}
+.reviews-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.reviews-heading h2 {
+  font-size: 42px;
+  font-weight: 700;
+}
+.reviews-heading p {
+  color: #ccc;
+  margin-top: 8px;
+}
+.reviews-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: start;
+}
+.left-image img {
+  width: 100%;
+  height:100%;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease-in-out;
+}
+.left-image {
+    width: 90%;
+    height: 600px;
+}
+.right-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    height: 600px !important;
+}
+.marquee-wrapper {
+  overflow: hidden;
+}
+.marquee-wrapper:hover .marquee-content {
+  animation-play-state: paused !important;
+}
+.marquee-content {
+  display: flex;
+  flex-direction: column;
+  animation: scrollUp 18s linear infinite;
+}
+.reverse .marquee-content {
+  animation: scrollDown 18s linear infinite;
+}
+@keyframes scrollUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes scrollDown {
+  0% { transform: translateY(-50%); }
+  100% { transform: translateY(0); }
+}
+.review-card {
+  padding: 18px 0;
+  border-bottom: 1px solid #374151;
+}
+.review-card:last-child {
+  border-bottom: none;
+}
+.stars {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+.review-text {
+  color: #e5e7eb;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.review-author {
+  color: #9ca3af;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.review-img {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+@media(max-width: 900px) {
+  .reviews-grid {
+    grid-template-columns: 1fr !important;
+    gap: 30px;
+  }
+  .left-image {
+    width: 100% !important;
+    height: auto !important;
+  }
+  .left-image img {
+    height: auto !important;
+    object-fit: cover !important;
+  }
+  .right-columns {
+    height: auto !important;
+  }
+  .marquee-wrapper {
+    height: 350px !important;
+    margin-bottom: 25px;
+  }
+  .review-wrapper {
+    margin-bottom: 30px !important;
+  }
+  .review-content-box {
+    padding: 18px !important;
+  }
+  .review-text {
+    font-size: 14px !important;
+  }
+  .review-author {
+    font-size: 12px !important;
+  }
+}
+</style>
+<section class="gamer-reviews-section"  class="gamer-reviews-section"
+  style="
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  ">
+  <div class="container">
+    <div class="reviews-heading">
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.subheading }}</p>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="left-image">
+        <img src="{{ section.settings.main_image | img_url: 'master' }}" alt="Main Image">
+      </div>
+      <div class="reviews-box">
+
+        <div class="right-columns">
+          <div class="marquee-wrapper">
+            <div class="marquee-content">
+
+              {% for block in section.blocks %}
+                {% assign is_even = forloop.index0 | modulo: 2 %}
+                {% if is_even == 0 %}
+
+                <div class="review-wrapper">
+
+                  {% if block.settings.review_image %}
+                  <div class="review-image-box">
+                    <img src="{{ block.settings.review_image | img_url: 'master' }}">
+                  </div>
+                  {% endif %}
+
+                  <div class="review-content-box">
+                    {% if block.settings.stars > 0 %}
+                      <div class="stars">
+                        {% for i in (1..block.settings.stars) %} ⭐ {% endfor %}
+                      </div>
+                    {% endif %}
+
+                    <p class="review-text">{{ block.settings.review_text }}</p>
+
+                    {% if block.settings.author != blank %}
+                      <p class="review-author">{{ block.settings.author }}</p>
+                    {% endif %}
+                  </div>
+
+                </div>
+
+                {% endif %}
+              {% endfor %}
+              {% for block in section.blocks %}
+                {% assign is_even = forloop.index0 | modulo: 2 %}
+                {% if is_even == 0 %}
+                <div class="review-wrapper">
+                  {% if block.settings.review_image %}
+                  <div class="review-image-box">
+                    <img src="{{ block.settings.review_image | img_url: 'master' }}">
+                  </div>
+                  {% endif %}
+                  <div class="review-content-box">
+                    {% if block.settings.stars > 0 %}
+                      <div class="stars">
+                        {% for i in (1..block.settings.stars) %} ⭐ {% endfor %}
+                      </div>
+                    {% endif %}
+                    <p class="review-text">{{ block.settings.review_text }}</p>
+                    {% if block.settings.author != blank %}
+                      <p class="review-author">{{ block.settings.author }}</p>
+                    {% endif %}
+                  </div>
+                </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+          <div class="marquee-wrapper reverse">
+            <div class="marquee-content">
+              {% for block in section.blocks %}
+                {% assign is_odd = forloop.index0 | modulo: 2 %}
+                {% if is_odd == 1 %}
+                <div class="review-wrapper">
+                  {% if block.settings.review_image %}
+                  <div class="review-image-box">
+                    <img src="{{ block.settings.review_image | img_url: 'master' }}">
+                  </div>
+                  {% endif %}
+                  <div class="review-content-box">
+                    {% if block.settings.stars > 0 %}
+                      <div class="stars">
+                        {% for i in (1..block.settings.stars) %} ⭐ {% endfor %}
+                      </div>
+                    {% endif %}
+                    <p class="review-text">{{ block.settings.review_text }}</p>
+                    {% if block.settings.author != blank %}
+                      <p class="review-author">{{ block.settings.author }}</p>
+                    {% endif %}
+                  </div>
+                </div>
+                {% endif %}
+              {% endfor %}
+              {% for block in section.blocks %}
+                {% assign is_odd = forloop.index0 | modulo: 2 %}
+                {% if is_odd == 1 %}
+                <div class="review-wrapper">
+                  {% if block.settings.review_image %}
+                  <div class="review-image-box">
+                    <img src="{{ block.settings.review_image | img_url: 'master' }}">
+                  </div>
+                  {% endif %}
+                  <div class="review-content-box">
+                    {% if block.settings.stars > 0 %}
+                      <div class="stars">
+                        {% for i in (1..block.settings.stars) %} ⭐ {% endfor %}
+                      </div>
+                    {% endif %}
+                    <p class="review-text">{{ block.settings.review_text }}</p>
+                    {% if block.settings.author != blank %}
+                      <p class="review-author">{{ block.settings.author }}</p>
+                    {% endif %}
+                  </div>
+                </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Gamer Reviews Section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "GAMER REVIEWS" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Hear from Gamers Who Trust Our Gear" },
+    { "type": "image_picker", "id": "main_image", "label": "Main Left Image" },
+    {
+  "type": "range",
+  "id": "padding_top",
+  "label": "Top Padding",
+  "min": 0,
+  "max": 200,
+  "step": 5,
+  "default": 60
+},
+{
+  "type": "range",
+  "id": "padding_bottom",
+  "label": "Bottom Padding",
+  "min": 0,
+  "max": 200,
+  "step": 5,
+  "default": 60
+}
+
+  ],
+  "blocks": [
+    {
+      "type": "review_block",
+      "name": "Review Block",
+      "settings": [
+        { "type": "range", "id": "stars", "min": 1, "max": 5, "step": 1, "default": 5, "label": "Stars" },
+        { "type": "textarea", "id": "review_text", "label": "Review Text" },
+        { "type": "text", "id": "author", "label": "Author Name" },
+        { "type": "image_picker", "id": "review_image", "label": "Optional Review Image" }
+      ]
+    }
+  ],
+  "max_blocks": 30,
+  "presets": [{ "name": "Gamer Reviews Section" }]
+}
+{% endschema %}

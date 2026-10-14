@@ -1,0 +1,512 @@
+[
+  {
+    "id": 291346251863,
+    "title": "collectors_section",
+    "handle": "collectors_section",
+    "description": "",
+    "published_at": "2025-12-08T02:15:35-05:00",
+    "updated_at": "2025-12-31T05:56:54-05:00",
+    "image": null,
+    "products_count": 17
+  },
+  {
+    "id": 291346350167,
+    "title": "Electronics and More",
+    "handle": "electronics-and-more",
+    "description": "",
+    "published_at": "2025-12-08T02:29:04-05:00",
+    "updated_at": "2026-06-08T08:23:02-04:00",
+    "image": null,
+    "products_count": 29
+  },
+  {
+    "id": 291346415703,
+    "title": "Game",
+    "handle": "game",
+    "description": "",
+    "published_at": "2025-12-08T02:34:00-05:00",
+    "updated_at": "2026-06-08T08:23:09-04:00",
+    "image": null,
+    "products_count": 1
+  },
+  {
+    "id": 291346382935,
+    "title": "Game headphones",
+    "handle": "game-headphones",
+    "description": "",
+    "published_at": "2025-12-08T02:33:23-05:00",
+    "updated_at": "2025-12-08T02:33:23-05:00",
+    "image": null,
+    "products_count": 0
+  },
+  {
+    "id": 291346612311,
+    "title": "Gaming Accessories",
+    "handle": "gaming-accessories",
+    "description": "",
+    "published_at": "2025-12-08T02:53:55-05:00",
+    "updated_at": "2026-06-08T08:23:02-04:00",
+    "image": null,
+    "products_count": 29
+  },
+  {
+    "id": 291346808919,
+    "title": "Gaming Bundles",
+    "handle": "gaming-bundles",
+    "description": "",
+    "published_at": "2025-12-08T03:02:51-05:00",
+    "updated_at": "2026-06-08T08:23:02-04:00",
+    "image": null,
+    "products_count": 4
+  },
+  {
+    "id": 291347005527,
+    "title": "Gaming Chairs and Desks",
+    "handle": "gaming-chairs-and-desks",
+    "description": "",
+    "published_at": "2025-12-08T03:15:22-05:00",
+    "updated_at": "2026-06-15T11:01:14-04:00",
+    "image": null,
+    "products_count": 18
+  },
+  {
+    "id": 291347202135,
+    "title": "Gaming Headsets",
+    "handle": "gaming-headsets",
+    "description": "",
+    "published_at": "2025-12-08T03:27:08-05:00",
+    "updated_at": "2026-06-08T08:23:10-04:00",
+    "image": null,
+    "products_count": 117
+  },
+  {
+    "id": 291347431511,
+    "title": "Gaming Keyboards",
+    "handle": "gaming-keyboards",
+    "description": "",
+    "published_at": "2025-12-08T03:42:35-05:00",
+    "updated_at": "2026-06-08T08:23:14-04:00",
+    "image": null,
+    "products_count": 48
+  },
+  {
+    "id": 291347464279,
+    "title": "Gaming Mice",
+    "handle": "gaming-mice",
+    "description": "",
+    "published_at": "2025-12-08T03:44:21-05:00",
+    "updated_at": "2026-06-08T08:23:03-04:00",
+    "image": null,
+    "products_count": 74
+  },
+  {
+    "id": 291347529815,
+    "title": "Gaming Microphones and Webcams",
+    "handle": "gaming-microphones-and-webcams",
+    "description": "",
+    "published_at": "2025-12-08T03:50:08-05:00",
+    "updated_at": "2026-06-08T08:23:16-04:00",
+    "image": null,
+    "products_count": 14
+  },
+  {
+    "id": 291347595351,
+    "title": "Gaming screens",
+    "handle": "gaming-screens",
+    "description": "",
+    "published_at": "2025-12-08T03:52:26-05:00",
+    "updated_at": "2026-06-25T16:58:20-04:00",
+    "image": null,
+    "products_count": 7
+  },
+  {
+    "id": 291350741079,
+    "title": "Gaming Section",
+    "handle": "gaming-section",
+    "description": "",
+    "published_at": "2025-12-08T06:31:38-05:00",
+    "updated_at": "2026-06-25T16:58:20-04:00",
+    "image": null,
+    "products_count": 311
+  },
+  {
+    "id": 291347628119,
+    "title": "Govee Lighting and More",
+    "handle": "govee-lighting-and-more",
+    "description": "",
+    "published_at": "2025-12-08T03:53:59-05:00",
+    "updated_at": "2026-06-08T08:23:03-04:00",
+    "image": null,
+    "products_count": 21
+  },
+  {
+    "id": 291036168279,
+    "title": "Home page",
+    "handle": "frontpage",
+    "description": null,
+    "published_at": "2025-11-24T17:11:30-05:00",
+    "updated_at": "2025-12-31T05:56:55-05:00",
+    "image": null,
+    "products_count": 1
+  },
+  {
+    "id": 291347693655,
+    "title": "Icon Lights",
+    "handle": "icon-lights",
+    "description": "",
+    "published_at": "2025-12-08T03:57:10-05:00",
+    "updated_at": "2026-06-08T08:23:17-04:00",
+    "image": null,
+    "products_count": 28
+  },
+  {
+    "id": 291347726423,
+    "title": "Memory Cards, Usb, SSD and Hard Disks",
+    "handle": "memory-cards-usb-ssd-and-hard-disks",
+    "description": "",
+    "published_at": "2025-12-08T03:58:36-05:00",
+    "updated_at": "2026-06-08T08:23:45-04:00",
+    "image": null,
+    "products_count": 17
+  },
+  {
+    "id": 291347759191,
+    "title": "Nintendo",
+    "handle": "nintendo",
+    "description": "",
+    "published_at": "2025-12-08T04:00:34-05:00",
+    "updated_at": "2026-06-08T08:23:04-04:00",
+    "image": null,
+    "products_count": 1
+  },
+  {
+    "id": 291347857495,
+    "title": "Nintendo Accessories",
+    "handle": "nintendo-accessories",
+    "description": "",
+    "published_at": "2025-12-08T04:03:20-05:00",
+    "updated_at": "2026-06-08T08:23:04-04:00",
+    "image": null,
+    "products_count": 41
+  },
+  {
+    "id": 291347955799,
+    "title": "Nintendo Consoles",
+    "handle": "nintendo-consoles",
+    "description": "",
+    "published_at": "2025-12-08T04:08:35-05:00",
+    "updated_at": "2026-06-14T07:21:02-04:00",
+    "image": null,
+    "products_count": 8
+  },
+  {
+    "id": 291347988567,
+    "title": "Nintendo Controllers",
+    "handle": "nintendo-controllers",
+    "description": "",
+    "published_at": "2025-12-08T04:10:29-05:00",
+    "updated_at": "2026-06-08T08:23:04-04:00",
+    "image": null,
+    "products_count": 7
+  },
+  {
+    "id": 291348054103,
+    "title": "Nintendo Games",
+    "handle": "nintendo-games",
+    "description": "",
+    "published_at": "2025-12-08T04:14:00-05:00",
+    "updated_at": "2026-06-08T08:23:40-04:00",
+    "image": null,
+    "products_count": 293
+  },
+  {
+    "id": 291350544471,
+    "title": "Nintendo Switch",
+    "handle": "nintendo-switch",
+    "description": "",
+    "published_at": "2025-12-08T06:18:39-05:00",
+    "updated_at": "2026-06-14T07:21:02-04:00",
+    "image": null,
+    "products_count": 349
+  },
+  {
+    "id": 291348217943,
+    "title": "Nintendo Switch 2 Accessories",
+    "handle": "nintendo-switch-2-accessories",
+    "description": "",
+    "published_at": "2025-12-08T04:32:22-05:00",
+    "updated_at": "2026-06-08T08:23:04-04:00",
+    "image": null,
+    "products_count": 12
+  },
+  {
+    "id": 291348250711,
+    "title": "Nintendo Switch 2 Consoles",
+    "handle": "nintendo-switch-2-consoles",
+    "description": "",
+    "published_at": "2025-12-08T04:34:10-05:00",
+    "updated_at": "2025-12-08T04:34:10-05:00",
+    "image": null,
+    "products_count": 0
+  },
+  {
+    "id": 291348349015,
+    "title": "Nintendo Switch 2 Games",
+    "handle": "nintendo-switch-2-games",
+    "description": "",
+    "published_at": "2025-12-08T04:41:38-05:00",
+    "updated_at": "2026-06-08T08:23:05-04:00",
+    "image": null,
+    "products_count": 25
+  },
+  {
+    "id": 291350642775,
+    "title": "Oculus Quest",
+    "handle": "oculus-quest",
+    "description": "",
+    "published_at": "2025-12-08T06:28:05-05:00",
+    "updated_at": "2026-06-14T05:13:03-04:00",
+    "image": null,
+    "products_count": 9
+  },
+  {
+    "id": 291348447319,
+    "title": "Oculus Quest Accessories",
+    "handle": "oculus-quest-accessories",
+    "description": "",
+    "published_at": "2025-12-08T04:47:29-05:00",
+    "updated_at": "2026-06-08T08:23:05-04:00",
+    "image": null,
+    "products_count": 6
+  },
+  {
+    "id": 291348480087,
+    "title": "Oculus Quest Consoles",
+    "handle": "oculus-quest-consoles",
+    "description": "",
+    "published_at": "2025-12-08T04:49:32-05:00",
+    "updated_at": "2026-06-14T05:13:03-04:00",
+    "image": null,
+    "products_count": 3
+  },
+  {
+    "id": 291350478935,
+    "title": "PlayStation 4",
+    "handle": "playstation-4",
+    "description": "",
+    "published_at": "2025-12-08T06:14:57-05:00",
+    "updated_at": "2026-06-24T07:19:08-04:00",
+    "image": null,
+    "products_count": 293
+  },
+  {
+    "id": 291350151255,
+    "title": "PlayStation 5",
+    "handle": "playstation-5",
+    "description": "",
+    "published_at": "2025-12-08T05:53:38-05:00",
+    "updated_at": "2026-10-06T15:08:55-04:00",
+    "image": null,
+    "products_count": 477
+  },
+  {
+    "id": 291348512855,
+    "title": "Ps4 Accessories",
+    "handle": "ps4-accessories",
+    "description": "",
+    "published_at": "2025-12-08T04:50:43-05:00",
+    "updated_at": "2026-06-08T08:23:05-04:00",
+    "image": null,
+    "products_count": 2
+  },
+  {
+    "id": 291348545623,
+    "title": "Ps4 Controllers",
+    "handle": "ps4-controllers",
+    "description": "",
+    "published_at": "2025-12-08T04:51:53-05:00",
+    "updated_at": "2026-06-08T08:23:16-04:00",
+    "image": null,
+    "products_count": 9
+  },
+  {
+    "id": 291348643927,
+    "title": "Ps4 Games",
+    "handle": "ps4-games",
+    "description": "",
+    "published_at": "2025-12-08T04:53:13-05:00",
+    "updated_at": "2026-09-24T02:44:30-04:00",
+    "image": null,
+    "products_count": 283
+  },
+  {
+    "id": 291348807767,
+    "title": "Ps5 Accessories",
+    "handle": "ps5-accessories",
+    "description": "",
+    "published_at": "2025-12-08T05:00:08-05:00",
+    "updated_at": "2026-06-08T08:23:19-04:00",
+    "image": null,
+    "products_count": 52
+  },
+  {
+    "id": 291348840535,
+    "title": "Ps5 Consoles",
+    "handle": "ps5-consoles",
+    "description": "",
+    "published_at": "2025-12-08T05:02:14-05:00",
+    "updated_at": "2026-10-06T15:08:55-04:00",
+    "image": null,
+    "products_count": 5
+  },
+  {
+    "id": 291348906071,
+    "title": "Ps5 Controllers",
+    "handle": "ps5-controllers",
+    "description": "",
+    "published_at": "2025-12-08T05:03:23-05:00",
+    "updated_at": "2026-08-05T12:40:09-04:00",
+    "image": null,
+    "products_count": 28
+  },
+  {
+    "id": 291349004375,
+    "title": "PS5 Games",
+    "handle": "ps5-games",
+    "description": "",
+    "published_at": "2025-12-08T05:06:04-05:00",
+    "updated_at": "2026-10-03T09:13:01-04:00",
+    "image": null,
+    "products_count": 436
+  },
+  {
+    "id": 292611850327,
+    "title": "PS5 Games Used",
+    "handle": "ps5-games-used",
+    "description": "",
+    "published_at": "2026-02-02T19:20:48-05:00",
+    "updated_at": "2026-07-05T07:19:15-04:00",
+    "image": null,
+    "products_count": 317
+  },
+  {
+    "id": 291349102679,
+    "title": "Speakers",
+    "handle": "speakers",
+    "description": "",
+    "published_at": "2025-12-08T05:17:04-05:00",
+    "updated_at": "2026-06-08T08:23:17-04:00",
+    "image": null,
+    "products_count": 5
+  },
+  {
+    "id": 291349200983,
+    "title": "Steam Deck",
+    "handle": "steam-deck",
+    "description": "",
+    "published_at": "2025-12-08T05:19:03-05:00",
+    "updated_at": "2026-06-08T08:23:38-04:00",
+    "image": null,
+    "products_count": 3
+  },
+  {
+    "id": 291349135447,
+    "title": "Steam Deck Accessories",
+    "handle": "steam-deck-accessories",
+    "description": "",
+    "published_at": "2025-12-08T05:18:13-05:00",
+    "updated_at": "2026-06-08T08:23:15-04:00",
+    "image": null,
+    "products_count": 2
+  },
+  {
+    "id": 291349233751,
+    "title": "Steering Wheels and Gears",
+    "handle": "steering-wheels-and-gears",
+    "description": "",
+    "published_at": "2025-12-08T05:19:59-05:00",
+    "updated_at": "2026-06-08T08:23:06-04:00",
+    "image": null,
+    "products_count": 18
+  },
+  {
+    "id": 291349266519,
+    "title": "Tp link Routers",
+    "handle": "tp-link-routers",
+    "description": "",
+    "published_at": "2025-12-08T05:21:35-05:00",
+    "updated_at": "2026-06-08T08:23:39-04:00",
+    "image": null,
+    "products_count": 14
+  },
+  {
+    "id": 291349364823,
+    "title": "UPS and Power banks",
+    "handle": "ups-and-power-banks",
+    "description": "",
+    "published_at": "2025-12-08T05:27:08-05:00",
+    "updated_at": "2026-06-08T08:23:06-04:00",
+    "image": null,
+    "products_count": 9
+  },
+  {
+    "id": 292439359575,
+    "title": "USED CONSOLES",
+    "handle": "used-consoles",
+    "description": "",
+    "published_at": "2026-01-26T19:02:25-05:00",
+    "updated_at": "2026-09-28T18:06:03-04:00",
+    "image": null,
+    "products_count": 6
+  },
+  {
+    "id": 292619812951,
+    "title": "Used PS4 Games",
+    "handle": "used-ps4-games",
+    "description": "",
+    "published_at": "2026-02-03T01:55:41-05:00",
+    "updated_at": "2026-06-27T11:15:33-04:00",
+    "image": null,
+    "products_count": 280
+  },
+  {
+    "id": 291350610007,
+    "title": "Xbox",
+    "handle": "xbox",
+    "description": "",
+    "published_at": "2025-12-08T06:25:00-05:00",
+    "updated_at": "2026-08-08T11:13:48-04:00",
+    "image": null,
+    "products_count": 37
+  },
+  {
+    "id": 291349397591,
+    "title": "Xbox Accessories",
+    "handle": "xbox-accessories",
+    "description": "",
+    "published_at": "2025-12-08T05:28:30-05:00",
+    "updated_at": "2026-06-08T08:23:15-04:00",
+    "image": null,
+    "products_count": 10
+  },
+  {
+    "id": 291349463127,
+    "title": "Xbox Consoles",
+    "handle": "xbox-consoles",
+    "description": "",
+    "published_at": "2025-12-08T05:30:24-05:00",
+    "updated_at": "2026-06-08T08:23:06-04:00",
+    "image": null,
+    "products_count": 3
+  },
+  {
+    "id": 291349561431,
+    "title": "Xbox Controllers",
+    "handle": "xbox-controllers",
+    "description": "",
+    "published_at": "2025-12-08T05:32:17-05:00",
+    "updated_at": "2026-08-08T11:13:48-04:00",
+    "image": null,
+    "products_count": 24
+  }
+]

@@ -1,0 +1,150 @@
+{
+  "ps4": [
+    {
+      "handle": "world-z-after-math",
+      "title": "World Z: After Math",
+      "price": "38.00",
+      "compare": null,
+      "image": "shopify-export/media/products/PhotoRoom_20230614_163936.jpg",
+      "available": true
+    },
+    {
+      "handle": "red-dead-redemption-2",
+      "title": "Red Dead Redemption 2",
+      "price": "28.00",
+      "compare": null,
+      "image": "shopify-export/media/products/CD16B900-6648-4BD3-B361-FC845494F39B.jpg",
+      "available": true
+    },
+    {
+      "handle": "mortal-kombat-11-ultimate",
+      "title": "Mortal Kombat 11 Ultimate",
+      "price": "23.00",
+      "compare": null,
+      "image": "shopify-export/media/products/C683C8F7-302B-4D1F-BA0B-3A155A87BC7F.jpg",
+      "available": true
+    },
+    {
+      "handle": "god-of-war",
+      "title": "God Of War",
+      "price": "23.00",
+      "compare": null,
+      "image": "shopify-export/media/products/47E95FE8-91AA-474C-988E-AF06CF6767B0.jpg",
+      "available": true
+    },
+    {
+      "handle": "dualshock-4-black-wireless-controller",
+      "title": "DualShock 4 Black Wireless Controller",
+      "price": "45.00",
+      "compare": "60.00",
+      "image": "shopify-export/media/products/6A91F546-BB82-4C55-9D36-5DD42CE813CB.png",
+      "available": true
+    },
+    {
+      "handle": "z-world-war",
+      "title": "Z World War",
+      "price": "28.00",
+      "compare": null,
+      "image": "shopify-export/media/products/0BA46633-2F45-460C-883D-E5EED6827FEE.jpg",
+      "available": true
+    }
+  ],
+  "ps5": [
+    {
+      "handle": "the-precinct",
+      "title": "The Precinct",
+      "price": "35.00",
+      "compare": null,
+      "image": "shopify-export/media/products/The-precinct-website.jpg",
+      "available": true
+    },
+    {
+      "handle": "test-drive-unlimited",
+      "title": "Test Drive Unlimited",
+      "price": "30.00",
+      "compare": null,
+      "image": "shopify-export/media/products/Website-test-drive-1.jpg",
+      "available": true
+    },
+    {
+      "handle": "rustler",
+      "title": "Rustler",
+      "price": "32.00",
+      "compare": null,
+      "image": "shopify-export/media/products/PhotoRoom_20230502_152826-1.jpg",
+      "available": true
+    },
+    {
+      "handle": "jurassic-world-evolution-3-ps5",
+      "title": "Jurassic World Evolution 3 – PS5",
+      "price": "48.00",
+      "compare": null,
+      "image": "shopify-export/media/products/website-1-11_38379de4-1968-4960-a12d-0c2e8afde0b3.jpg",
+      "available": true
+    },
+    {
+      "handle": "hades-ps5",
+      "title": "Hades (Ps5)",
+      "price": "30.00",
+      "compare": null,
+      "image": "shopify-export/media/products/B70B186B-9EAC-4EF1-BA0C-04960CAD842B.jpg",
+      "available": true
+    },
+    {
+      "handle": "fc26-ps5",
+      "title": "FC26 Ps5",
+      "price": "45.00",
+      "compare": null,
+      "image": "shopify-export/media/products/web-2.jpg",
+      "available": true
+    },
+    {
+      "handle": "asterix-and-obelix-xxl-collection",
+      "title": "Asterix and Obelix XXL Collection",
+      "price": "33.00",
+      "compare": null,
+      "image": "shopify-export/media/products/17_70887bbe-5a46-44f8-865d-95cd5fad0e5b.jpg",
+      "available": true
+    },
+    {
+      "handle": "2k25-nba-ps5",
+      "title": "2K25 NBA – Ps5",
+      "price": "25.00",
+      "compare": null,
+      "image": "shopify-export/media/products/1_61891555-ee61-4909-a79d-c1a8b4e9795b.jpg",
+      "available": true
+    },
+    {
+      "handle": "unknown-9-awakening",
+      "title": "Unknown 9 Awakening",
+      "price": "40.00",
+      "compare": null,
+      "image": "shopify-export/media/products/Website-unknown-awakening-1.jpg",
+      "available": true
+    },
+    {
+      "handle": "grand-theft-auto-five",
+      "title": "Gta 5",
+      "price": "28.00",
+      "compare": null,
+      "image": "shopify-export/media/products/B716DF80-358E-4118-AF23-A6B30D7342FF.jpg",
+      "available": true
+    },
+    {
+      "handle": "ps5-slim-disk-edition",
+      "title": "PS5 Slim Disk Edition",
+      "price": "840.00",
+      "compare": null,
+      "image": "shopify-export/media/products/PS5-Hero-Packshot-US-2.webp",
+      "available": true
+    },
+    {
+      "handle": "ps5-slim-digital-edition",
+      "title": "PS5 Slim Digital Edition",
+      "price": "750.00",
+      "compare": null,
+      "image": "shopify-export/media/products/Digital-website-2-1.jpg",
+      "available": true
+    }
+  ]
+}

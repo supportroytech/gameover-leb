@@ -1,0 +1,223 @@
+{%- doc -%}
+  Renders a mega menu list and optional "more" menu links.
+  When more menu links are present a duplicate instance of each submenu is also rendered.
+
+  @param {object} [section] - The section object.
+  @param {linklist} [parent_link] - The linklist to render
+  @param {string} [id] - Unique ID to assign ul in markup
+  @param {string} [menu_content_type] - The type of content to render, options: ['featured_products', 'featured_collections', 'collection_images', 'text'] (default: 'text')
+  @param {number} [content_aspect_ratio] - The aspect ratio to display the content if applicable
+  @param {number} [image_border_radius] - The border radius used for the content images
+{%- enddoc -%}
+
+<div class="mega-menu section section--full-width-margin section--{{ section.settings.section_width }}">
+  <div class="custom_mega_menu_outer_main">
+{% comment %} is sy oper {% endcomment %}
+
+  {% assign colls = block.settings.collection_list_col1 %}
+<div class="collections">
+  {% if colls != blank %}
+
+    {% for collection in colls limit: 6 %}
+      
+      {% if forloop.first %}
+        {%- comment -%} First collection: image + name {%- endcomment -%}
+        <div class="collection-first">
+          <a href="{{ collection.url }}">
+            {% if collection.featured_image %}
+              <img
+                src="{{ collection.featured_image | image_url: width: 600 }}"
+                alt="{{ collection.title | escape }}"
+              >
+            {% endif %}
+            <div class="name">{{ collection.title }}</div>
+          </a>
+        </div>
+
+        <div class="collection-rest">
+      {% else %}
+        {%- comment -%} Rest collections: only name {%- endcomment -%}
+        <div class="item">
+          <a href="{{ collection.url }}">{{ collection.title }}</a>
+        </div>
+      {% endif %}
+
+      {% if forloop.last %}
+        </div>
+      {% endif %}
+
+    {% endfor %}
+
+  {% endif %}
+</div>
+
+
+ {% assign impact = block.settings.collection_list_col2 %}
+<div class="collections">
+  {% if impact != blank %}
+
+    {% for collection in impact limit: 6 %}
+      
+      {% if forloop.first %}
+        {%- comment -%} First collection: image + name {%- endcomment -%}
+        <div class="collection-first">
+          <a href="{{ collection.url }}">
+            {% if collection.featured_image %}
+              <img
+                src="{{ collection.featured_image | image_url: width: 600 }}"
+                alt="{{ collection.title | escape }}"
+              >
+            {% endif %}
+            <div class="name">{{ collection.title }}</div>
+          </a>
+        </div>
+
+        <div class="collection-rest">
+      {% else %}
+        {%- comment -%} Rest collections: only name {%- endcomment -%}
+        <div class="item">
+          <a href="{{ collection.url }}">{{ collection.title }}</a>
+        </div>
+      {% endif %}
+
+      {% if forloop.last %}
+        </div>
+      {% endif %}
+
+    {% endfor %}
+
+  {% endif %}
+</div>
+
+
+ {% assign indent = block.settings.collection_list_col3 %}
+<div class="collections">
+  {% if indent != blank %}
+
+    {% for collection in indent limit: 6 %}
+      
+      {% if forloop.first %}
+        {%- comment -%} First collection: image + name {%- endcomment -%}
+        <div class="collection-first">
+          <a href="{{ collection.url }}">
+            {% if collection.featured_image %}
+              <img
+                src="{{ collection.featured_image | image_url: width: 600 }}"
+                alt="{{ collection.title | escape }}"
+              >
+            {% endif %}
+            <div class="name">{{ collection.title }}</div>
+          </a>
+        </div>
+
+        <div class="collection-rest">
+      {% else %}
+        {%- comment -%} Rest collections: only name {%- endcomment -%}
+        <div class="item">
+          <a href="{{ collection.url }}">{{ collection.title }}</a>
+        </div>
+      {% endif %}
+
+      {% if forloop.last %}
+        </div>
+      {% endif %}
+
+    {% endfor %}
+
+  {% endif %}
+</div>
+
+
+ {% assign upper = block.settings.collection_list_col4 %}
+<div class="collections">
+  {% if upper != blank %}
+
+    {% for collection in upper limit: 6 %}
+      
+      {% if forloop.first %}
+        {%- comment -%} First collection: image + name {%- endcomment -%}
+        <div class="collection-first">
+          <a href="{{ collection.url }}">
+            {% if collection.featured_image %}
+              <img
+                src="{{ collection.featured_image | image_url: width: 600 }}"
+                alt="{{ collection.title | escape }}"
+              >
+            {% endif %}
+            <div class="name">{{ collection.title }}</div>
+          </a>
+        </div>
+
+        <div class="collection-rest">
+      {% else %}
+        {%- comment -%} Rest collections: only name {%- endcomment -%}
+        <div class="item">
+          <a href="{{ collection.url }}">{{ collection.title }}</a>
+        </div>
+      {% endif %}
+
+      {% if forloop.last %}
+        </div>
+      {% endif %}
+
+    {% endfor %}
+
+  {% endif %}
+</div>
+
+
+ {% assign lower = block.settings.collection_list_col5 %}
+<div class="collections">
+  {% if lower != blank %}
+
+    {% for collection in lower limit: 6 %}
+      
+      {% if forloop.first %}
+        {%- comment -%} First collection: image + name {%- endcomment -%}
+        <div class="collection-first">
+          <a href="{{ collection.url }}">
+            {% if collection.featured_image %}
+              <img
+                src="{{ collection.featured_image | image_url: width: 600 }}"
+                alt="{{ collection.title | escape }}"
+              >
+            {% endif %}
+            <div class="name">{{ collection.title }}</div>
+          </a>
+        </div>
+
+        <div class="collection-rest">
+      {% else %}
+        {%- comment -%} Rest collections: only name {%- endcomment -%}
+        <div class="item">
+          <a href="{{ collection.url }}">{{ collection.title }}</a>
+        </div>
+      {% endif %}
+
+      {% if forloop.last %}
+        </div>
+      {% endif %}
+
+    {% endfor %}
+
+  {% endif %}
+</div>
+{% comment %} is sy oper {% endcomment %}
+        </div>
+  <div
+    class="mega-menu__grid"
+    data-menu-grid-id="{{ id }}"
+  >
+    {% render 'mega-menu-list',
+      parent_link: parent_link,
+      id: id,
+      section: section,
+      grid_columns_count: 6,
+      grid_columns_count_tablet: 4,
+      grid_columns_count_collection_images: 8,
+      menu_content_type: menu_content_type,
+      content_aspect_ratio: content_aspect_ratio,
+      image_border_radius: image_border_radius
+    %}
+  </div>
+</div>

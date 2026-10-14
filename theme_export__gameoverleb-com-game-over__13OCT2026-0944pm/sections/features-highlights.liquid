@@ -1,0 +1,762 @@
+<div style="
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  background-color: {{ section.settings.background_color }};">
+<div class="highlight-features-section page-width">
+
+    {%- if section.settings.heading != blank -%}
+      <div class="heading-wrapper">
+        {%- if section.settings.background_text != blank -%}
+          <div class="background-text" style="
+            color: {{ section.settings.background_text_color }};
+            font-size: {{ section.settings.background_text_size }}px;
+          ">
+            {{ section.settings.background_text }}
+          </div>
+        {%- endif -%}
+        <h2 class="section-heading" style="
+          color: {{ section.settings.heading_color }};
+          font-size: {{ section.settings.heading_size }}px;
+          text-align: {{ section.settings.heading_alignment }};
+          margin-bottom: 10px;
+        ">
+          {{ section.settings.heading }}
+        </h2>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.subheading != blank -%}
+      <div class="section-subheading" style="
+        color: {{ section.settings.subheading_color }};
+        font-size: {{ section.settings.subheading_size }}px;
+        text-align: {{ section.settings.heading_alignment }};
+        margin-bottom: 30px;
+      ">
+        {{ section.settings.subheading }}
+      </div>
+    {%- endif -%}
+
+    <div class="highlight-container">
+      <div class="highlight-image-wrapper">
+        {%- if section.settings.image != blank -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 550 }}"
+            alt="{{ section.settings.image.alt | escape }}"
+            class="highlight-main-image"
+            loading="lazy"
+          >
+        {%- else -%}
+          <div class="placeholder-image">{{ 'product-1' | placeholder_svg_tag }}</div>
+        {%- endif -%}
+
+        <div class="highlight-spots">
+          {%- for block in section.blocks -%}
+            <div class="spot-wrapper position-{{ block.settings.position }}" style="
+              left: {{ block.settings.position_x }}%;
+              top: {{ block.settings.position_y }}%;
+            ">
+              <div class="feature-box">
+                <h3 class="feature-title" style="
+                  color: {{ section.settings.feature_title_color }};
+                  font-size: {{ section.settings.feature_title_size }}px;
+                ">
+                  {{ block.settings.title }}
+                </h3>
+                <div class="feature-description" style="
+                  color: {{ section.settings.feature_text_color }};
+                  font-size: {{ section.settings.feature_text_size }}px;
+                ">
+                  {{ block.settings.description }}
+                </div>
+              </div>
+
+              <div class="connect-line"></div>
+
+              <button class="spot-marker" data-spot="{{ forloop.index }}" style="
+               border-color: {{ section.settings.marker_border_color }};
+              ">
+                {{ forloop.index }}
+              </button>
+            </div>
+          {%- endfor -%}
+        </div>
+         <div class="highlight-spots-mobile">
+          {%- for block in section.blocks -%}
+         
+              <div class="feature-box">
+                <h3 class="feature-title" style="
+                  color: {{ section.settings.feature_title_color }};
+                  font-size: {{ section.settings.feature_title_size }}px;
+                ">
+                  {{ block.settings.title }}
+                </h3>
+                <div class="feature-description" style="
+                  color: {{ section.settings.feature_text_color }};
+                  font-size: {{ section.settings.feature_text_size }}px;
+                ">
+                  {{ block.settings.description }}
+           
+              </div>
+
+            </div>
+          {%- endfor -%}
+        </div>
+        
+      </div>
+    </div>
+    <div class="buuton-text-indent">
+      <a href="{{ section.settings.bttn-text-indent-url }}">{{ section.settings.bttn-text-indent }}
+<svg class="icon icon-arrow-right" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M19.1788 13.5L5 13.5V15.5L19.1788 15.5L16.0615 18.6L17.4693 20L23 14.5L17.5698 9L16.162 10.4L19.1788 13.5Z" fill="currentColor" data-ltr=""></path>
+        </svg>  
+    </div>
+    </div>
+
+<style>
+  .buuton-text-indent a {
+    padding: 12px 28px;
+    background: #2EA7FF;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 40px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+}
+.highlight-features-section.page-width{
+    max-width:1500px;
+    margin:auto;
+}
+  .buuton-text-indent a:hover {
+    background: #C433C4;
+    transform: translate(0px, -2px);
+    transition: all 0.4s ease;
+}
+.buuton-text-indent a:hover span.arrow {
+    transform: translate(4px, 6px) !important;
+     transition: all 0.4s ease;
+}
+ span.arrow {
+    transform: translate(0, 6px) !important;
+ }
+.buuton-text-indent {
+    text-align: center;
+}
+  .highlight-features-section {
+    overflow: hidden;
+  }
+
+  .heading-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .background-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    opacity: 0.05;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+    line-height: 1;
+  }
+
+  .section-heading {
+    position: relative;
+    z-index: 1;
+  }
+
+  .highlight-container {
+    position: relative;
+  }
+
+  .highlight-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* padding: 0 50px; */
+    width: 614px;
+    margin: auto;
+    height: auto;
+}.highlight-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 614px;
+    margin: auto;
+    height: auto;
+}
+
+  .highlight-main-image {
+     height: auto;
+    display: block;
+  }
+
+  .placeholder-image {
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 16/9;
+    opacity: 0.5;
+  }
+
+  .highlight-spots {
+    position: absolute;
+    inset: 0;
+  }
+
+  .spot-wrapper {
+    position: absolute;
+    transform: translate(-50%, -50%);
+  }
+
+  .spot-wrapper.position-left:nth-child(1) {
+    transform: translate(-100%, -50%);
+    max-width: 600px !important;
+    width: 100% !important;
+  }
+.spot-wrapper.position-left{
+  transform: translate(-100%, -50%);
+    max-width: 500px !important;
+    width: 100% !important;
+}
+  .spot-wrapper.position-right:nth-child(2) {
+    transform: translate(0%, -50%);
+    max-width:530px !important;
+    width:100% !important;
+  }
+ .spot-wrapper.position-right {
+    transform: translate(0%, -50%);
+    max-width: 550px !important;
+    width: 100% !important;
+}
+  .spot-wrapper.position-left .feature-box {
+    margin-right: 60px;
+    text-align: left;
+  }
+
+  .spot-wrapper.position-right .feature-box {
+    margin-left: 60px;
+    text-align: right;
+  }
+
+  .feature-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+.feature-description {
+    line-height: 1.6;
+    opacity: 0.9;
+   
+    width: 100% !important;
+}
+
+  .connect-line {
+    position: absolute;
+    width: 2px;
+    height: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(100% + 5px);
+  
+  }
+
+ .spot-wrapper.position-left .connect-line {
+    left: auto;
+    right: 0;
+    top: 110px;
+    transform: none;
+    width: 100%;
+    height: 2px;
+}
+
+ .spot-wrapper.position-right .connect-line {
+    left: 0px;
+    transform: none;
+    top: 83px;
+    width: 100%;
+    height: 2px;
+}
+
+.spot-wrapper.position-left .feature-description {
+    max-width: 420px;
+}
+  .spot-marker {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+    border: 2px solid;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(217, 70, 239, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: calc(100% + 50px);
+    left: 50%;
+    transform: translateX(-50%);
+    background:#2EA7FF;
+  }
+
+  .spot-wrapper.position-left .spot-marker {
+    left: auto;
+    right: -2px;
+    transform: none;
+    top:90px;
+  }
+
+  .spot-wrapper.position-right .spot-marker {
+    left: -2px;
+    transform: none;
+    top:65px;
+  }
+
+  .spot-marker:hover {
+    transform: translateX(-50%) scale(1.15);
+    box-shadow: 0 6px 24px rgba(217, 70, 239, 0.7);
+  }
+
+  .spot-wrapper.position-left .spot-marker:hover {
+    transform: scale(1.15);
+  }
+
+  .spot-wrapper.position-right .spot-marker:hover {
+    transform: scale(1.15);
+  }
+   .connect-line {
+      display: block !important;
+      background:#2EA7FF;
+    }
+.highlight-spots-mobile{
+       display:none;
+    }
+
+
+  @media (max-width: 749px) {
+.background-text {
+    white-space: wrap;
+    font-size:40px;
+    transform: translate(-50%, -60%);
+  }
+  .highlight-image-wrapper {
+    width: 100%;
+    margin: auto;
+}
+ .highlight-image-wrapper img{
+    width:100%;
+    height:100%;
+}
+    .buuton-text-indent{
+    margin-top:20px;
+    }
+    .highlight-spots-mobile{
+       display:block;
+    }
+   .highlight-spots .feature-box{
+    display:none;
+  }
+    .highlight-spots .spot-wrapper.position-right{
+    display:block;
+    }
+    .spot-wrapper.position-left:nth-child(1) {
+        left: 45% !important;
+        top: -4% !important;
+
+    }
+    .spot-wrapper.position-right:nth-child(2) {
+    left: 70% !important;
+    top: 4% !important;
+    }
+    .spot-wrapper.position-left {
+          left: 28% !important;
+          top: 18% !important;
+    }
+    .spot-wrapper.position-right {
+        left: 73% !important;
+        top: 19% !important;
+    }
+    .connect-line{
+    display:none !important;
+    }
+    .feature-box{
+    background:#2F333D;
+    margin-bottom:10px;
+    }
+    .highlight-image-wrapper {
+    display: flex;
+    flex-direction: column;}
+    .background-text {
+      font-size: 40px !important;
+    }
+
+    .section-heading {
+      font-size: 28px !important;
+    }
+
+    .section-subheading {
+      font-size: 14px !important;
+    }
+    .feature-box {
+      padding: 5px 20px 10px;
+    }
+
+    .feature-title {
+      font-size: 16px !important;
+    }
+
+    .feature-description {
+      font-size: 13px !important;
+    }
+
+    .spot-marker {
+      width: 40px;
+      height: 40px;
+      font-size: 16px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "VR Highlight Features",
+  "tag": "section",
+  "class": "section-vr-highlights",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "NEXT-LEVEL VR EXPERIENCE"
+    },
+    {
+      "type": "richtext",
+      "id": "background_text",
+      "label": "Background Text (Large)",
+      "info": "Large text that appears behind the heading"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Subheading"
+
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Product Image"
+    },
+    {
+    "type": "text",
+    "id": "bttn-text-indent",
+    "label": "Button"
+    },
+      {
+    "type": "url",
+    "id": "bttn-text-indent-url",
+    "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Background & Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#2d3748"
+    },
+    {
+      "type": "color",
+      "id": "background_text_color",
+      "label": "Background Text Color",
+      "default": "#ffffff",
+      "info": "Color for the large background text"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading Color",
+      "default": "#d1d5db"
+    },
+    {
+      "type": "header",
+      "content": "Feature Box Styling"
+    },
+    {
+      "type": "color",
+      "id": "feature_box_color",
+      "label": "Feature Box Background",
+      "default": "#1f2937"
+    },
+    {
+      "type": "range",
+      "id": "feature_box_border",
+      "label": "Feature Box Border Width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 1,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "feature_box_border_color",
+      "label": "Feature Box Border Color",
+      "default": "#4b5563"
+    },
+    {
+      "type": "color",
+      "id": "feature_title_color",
+      "label": "Feature Title Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "feature_text_color",
+      "label": "Feature Text Color",
+      "default": "#d1d5db"
+    },
+    {
+      "type": "header",
+      "content": "Marker & Line Styling"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "marker_gradient",
+      "label": "Marker Gradient",
+    },
+    {
+      "type": "color",
+      "id": "marker_border_color",
+      "label": "Marker Border Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "richtext",
+      "id": "line_gradient",
+      "label": "Connect Line Gradient",
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Size",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "background_text_size",
+      "label": "Background Text Size",
+      "min": 60,
+      "max": 200,
+      "step": 2,
+      "default": 120,
+      "unit": "px",
+      "info": "Size of the large background text"
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "label": "Subheading Size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "feature_title_size",
+      "label": "Feature Title Size",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "feature_text_size",
+      "label": "Feature Text Size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 80,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Feature description text"
+        },
+        {
+          "type": "range",
+          "id": "position_x",
+          "label": "Horizontal Position",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "unit": "%",
+          "info": "Position from left"
+        },
+        {
+          "type": "range",
+          "id": "position_y",
+          "label": "Vertical Position",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50,
+          "unit": "%",
+          "info": "Position from top"
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "Text Position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "VR Highlight Features",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Adjustable Head Strap",
+            "description": "Provides a comfortable fit with adjustable strap design.",
+            "position_x": 38,
+            "position_y": 20,
+            "position": "left"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Lens Adjustment Knob",
+            "description": "Knob for adjusting lens angle, enhancing immersion.",
+            "position_x": 80,
+            "position_y": 30,
+            "position": "right"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Audio Port",
+            "description": "Convenient audio port for headphone connection.",
+            "position_x": 20,
+            "position_y": 63,
+            "position": "left"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "High-Resolution Display",
+            "description": "High-quality display for clear and vivid visuals.",
+            "position_x": 75,
+            "position_y": 60,
+            "position": "right"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

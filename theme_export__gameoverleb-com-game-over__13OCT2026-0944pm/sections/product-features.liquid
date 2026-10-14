@@ -1,0 +1,168 @@
+{% content_for 'block',type: 'group',id:"group_header_section" %}
+<div class="section_comparision_table_main">
+<div class="product_listfeatures_container variant_grid_row">
+  {% for product in section.settings.product_list %}
+    {% content_for 'block',type: '_product-card',id: 'product-card_group',closest.product:product %}
+  {% endfor %}
+</div>
+{% content_for 'block',type: 'text',id: 'color-heading' %}
+<div class="variant__grid_row">
+{% for product in section.settings.product_list %}
+    <div class="variant__swatch_card_product">
+        {% assign options_name = "Color,color,COLOR,colour,COLOUR,Colour" %}
+        {% for option in product.options_with_values %}
+            {% if options_name contains option.name %}
+                {% for value in option.values %}
+                    <span class="swatch__option{% if forloop.first %} active{% endif %}" style="background-color:{{ value.swatch.color }};" data-image="{{ value.variant.image | image_url:width:400 }}"></span>
+                {% endfor %}
+            {% endif %}
+        {% endfor %}
+    </div>
+{% endfor %}
+</div>
+{% content_for 'block',type: 'text',id: 'device_type' %}
+{% content_for 'block',type: 'group',id: 'device_items' %}
+{% content_for 'block',type: 'text',id: 'weight' %}
+    <div class="variant__grid_row">
+        {% for product in section.settings.product_list %}
+            <div class="product_weight">
+                {{ product.selected_or_first_available_variant.weight | weight_with_unit }}
+            </div>
+        {% endfor %}
+    </div>
+{% content_for 'block',type: 'text',id: 'rating_card' %}
+{% content_for 'block',type: 'group',id: 'rating_items' %}
+{% content_for 'block',type: 'text',id: 'key-board-format' %}
+{% content_for 'block',type: 'group',id: 'key-board-items' %}
+{% content_for 'block',type: 'text',id: 'key-board-layout' %}
+{% content_for 'block',type: 'group',id: 'layout-items' %}
+</div>
+
+{% schema %}
+    {
+        "name": "Product features",
+        "presets": [
+            {
+                "name": "Product features",
+                "category": "Products"
+            }
+        ],
+        "settings": [
+            {
+                "type": "product_list",
+                "id": "product_list",
+                "label": "Product list",
+                "limit": 5
+            },
+            {
+                "type": "range",
+                "id": "max-width",
+                "label": "Max width",
+                "max": 1600,
+                "min": 800,
+                "step": 50,
+                "unit": "px",
+                "default":1000
+            },
+            {
+                "type": "range",
+                "id": "gap",
+                "label": "Vertical gap",
+                "max": 50,
+                "min": 0,
+                "step": 1,
+                "unit": "px",
+                "default":20
+            }
+        ]
+    }
+{% endschema %}
+{%style %}
+  .product_list_features_container {
+    gap: 20px;
+}
+product-card.product-card .button {
+    margin:auto;
+}
+product-card.product-card img {
+    width: 11.5rem;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin: auto;
+}
+span.swatch__option {
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    border-radius: 50%;
+    cursor:pointer;
+}
+.variant__swatch_card_product {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+.variant_grid_row,.sectioncomparision_table_main .group-block-content.layout-panel-flex {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(300px,1fr);
+    column-gap: 20px;
+    text-align:center;
+}
+span.swatch__option.active {
+    outline: 1px solid white;
+    outline-offset: 1px;
+}
+.section_comparision_table_main {
+    width: 100%;
+    overflow: scroll;
+    scrollbar-width: none;
+}
+.section_comparision_table_main > .text-block{
+    position:sticky;
+    left:0;
+}
+#shopify-section-{{ section.id }}{
+    max-width:{{ section.settings.max-width }}px;
+    padding:0 20px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:{{ section.settings.gap }}px;
+}
+.section_comparision_table_main{
+    display:flex;
+    flex-direction:column;
+    gap:{{ section.settings.gap }}px;
+}
+{% endstyle %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const cards = document.querySelectorAll(".product_list_features_container .product-card");
+    const swatches = document.querySelectorAll(".variant__swatch_card_product");
+
+    cards.forEach((card, i) => {
+        const image_card = card.querySelector("img");
+
+        swatches.forEach((swatch, ind) => {
+            if (i === ind) {
+                const options = swatch.querySelectorAll(".swatch__option");
+
+                options.forEach(option => {
+                    option.addEventListener("click", () => {
+
+                        options.forEach(o => o.classList.remove("active"));
+
+                        option.classList.add("active");
+
+                        image_card.src = option.dataset.image;
+                        image_card.srcset = option.dataset.image;
+                    });
+                });
+            }
+        });
+    });
+});
+</script>

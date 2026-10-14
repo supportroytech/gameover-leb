@@ -1,0 +1,13 @@
+{{ closest.product.featured_image | image_url: width: 800  | image_tag }}
+{% schema %}
+{
+    "name": "Featured image",
+    "tag":null,
+    "presets": [
+        {
+            "name": "Featured image",
+            "category": "Product"
+        }
+    ]
+}
+{% endschema %}

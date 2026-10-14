@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Over Leb</title>
+  <link rel="icon" href="assets/mark.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home" data-scroll>
+  <div class="loader" aria-hidden="true"><img src="assets/mark.png" alt=""></div>
+  <div class="announcement">
+    <button type="button" data-announce-prev aria-label="Previous">‹</button>
+    <p data-announce>🎧 Welcome to Game Over</p>
+    <button type="button" data-announce-next aria-label="Next">›</button>
+  </div>
+  <header class="site-header">
+    <button class="icon-btn" type="button" data-open-menu aria-label="Menu">☰</button>
+    <a href="index.html"><img class="logo" src="assets/logo.png" alt="Game Over"></a>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-open-search aria-label="Search">⌕</button>
+      <button class="icon-btn" type="button" data-open-cart aria-label="Cart">👜</button>
+      <span class="cart-count" data-cart-count>0</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <video autoplay muted loop playsinline poster="media/hero-poster.jpg">
+        <source src="media/hero.mp4" type="video/mp4">
+      </video>
+      <div class="shade"></div>
+      <h1>Browse our latest products</h1>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Featured categories</h2>
+        <div class="categories">
+          <a href="collection.html?handle=ps4-games"><img src="../shopify-data/files/Gemini_Generated_Image_qmil8sqmil8sqmil.jpg" alt="PS4 Games"></a>
+          <a href="collection.html?handle=ps5-games"><img src="../shopify-data/files/Gemini_Generated_Image_pcrjtppcrjtppcrj.jpg" alt="PS5 Games"></a>
+          <a href="collection.html?handle=used-ps4-games"><img src="../shopify-data/files/used_ps4.jpg" alt="Used PS4 Games"></a>
+          <a href="collection.html?handle=ps5-games-used"><img src="../shopify-data/files/ChatGPT_Image_Dec_3_2025_09_01_59_PM.png" alt="Used PS5 Games"></a>
+          <a href="collection.html?handle=gaming-section"><img src="../shopify-data/files/Gemini_Generated_Image_y1fm1dy1fm1dy1fm.jpg" alt="Gaming Section"></a>
+          <a href="collection.html?handle=used-consoles"><img src="../shopify-data/files/Gemini_Generated_Image_7bif4j7bif4j7bif.jpg" alt="Used Consoles"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:#0a1224">
+      <div class="wrap">
+        <div class="row-head">
+          <div>
+            <h2>Top Picks in PS4</h2>
+            <p class="lede">Enhance Your Workspace with Precision and Style</p>
+          </div>
+        </div>
+        <div class="scroller" data-ps4></div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+    <section class="section" style="background:#0a1224">
+      <div class="wrap favorites">
+        <div class="favorites-intro">
+          <img src="../shopify-data/files/team-professional-gamers-playing-pc-gaming-club.webp" alt="">
+          <div>
+            <h2>Level Up with Fan Favorites</h2>
+            <p>Featured Collection</p>
+            <a class="btn pink" href="collection.html?handle=playstation-5">View all</a>
+          </div>
+        </div>
+        <div>
+          <div class="nav-btns">
+            <button class="icon-btn" type="button" data-dir="-1" data-row="[data-ps5]" aria-label="Previous">‹</button>
+            <button class="icon-btn" type="button" data-dir="1" data-row="[data-ps5]" aria-label="Next">›</button>
+          </div>
+          <div class="scroller" data-ps5></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="banner" style="background-image:url('../shopify-data/files/66049.webp')">
+      <div class="shade"></div>
+      <div class="copy">
+        <h2>Precision Gaming Powered by Game Over ™️</h2>
+        <p>Gear Up for the Ultimate Gaming Experience</p>
+        <a class="btn" href="collection.html?handle=all">Shop All</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap features">
+        <img src="../shopify-data/files/Screenshot_2025-12-16_120715.png" alt="PlayStation 5 Pro">
+        <div>
+          <p class="watermark">HIGHTLOGHTS FEATURES</p>
+          <h2>NEXT-LEVEL EXPERIENCE</h2>
+          <p class="lede">Designed for comfort, clarity, and immersion</p>
+          <div class="feature-list">
+            <article><h3>1. Refined “Pro” Console Design</h3><p>Layered, premium console styling with sleek, modern profile.</p></article>
+            <article><h3>2. Advanced Cooling</h3><p>Enhanced airflow build for stable high-performance gaming.</p></article>
+            <article><h3>3. DualSense Included</h3><p>Controller with haptics and adaptive triggers for immersion.</p></article>
+            <article><h3>4. Minimalist Aesthetic</h3><p>Black-white finish elevates any gaming setup.</p></article>
+          </div>
+          <p><a class="btn" href="product.html?handle=playstation-5-pro-console">View Details</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="champions" style="background-image:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.45)),url('../shopify-data/files/2365.jpg')">
+      <div class="copy">
+        <h2>READY FOR CHAMPIONS</h2>
+        <p>Built to Win, Performance Unleashed</p>
+        <a class="btn blue" href="collection.html?handle=all">Shop Now</a>
+      </div>
+    </section>
+
+    <section class="banner" style="background-image:url('../shopify-data/files/df9a1b3c21acfb260dbefedbce16975d.webp')">
+      <div class="copy">
+        <h2>Didn't find the product you were looking for?</h2>
+        <button class="btn" type="button" data-open-search>Search</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>GAMER REVIEWS</h2>
+        <p class="lede">Hear from Gamers Who Trust Our Gear</p>
+        <div class="reviews">
+          <img class="portrait" src="../shopify-data/files/ChatGPT_Image_Dec_2_2025_05_12_24_PM.png" alt="">
+          <div class="scroller">
+            <article class="review"><p>★★★★★</p><p>Fantastic collection of games and accessories. Love it!</p><strong>Ando</strong></article>
+            <article class="review"><p>★★★★★</p><p>Best place for used games in Lebanon. Everything works perfectly!</p><strong>Mohamed A</strong></article>
+            <article class="review"><p>★★★★★</p><p>Professional products and reliable service. Very satisfied!</p><strong>Tarek J</strong></article>
+            <article class="review"><p>★★★★★</p><p>Bought a used PS5 in perfect condition! Great prices on pre-owned consoles.</p><strong>Walid H</strong></article>
+            <article class="review"><p>★★★★★</p><p>Got an amazing deal on a used Xbox. Quality checked and guaranteed.</p><strong>Ali B</strong></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero" style="min-height:70vh">
+      <video autoplay muted loop playsinline poster="media/begin-poster.jpg">
+        <source src="media/begin.mp4" type="video/mp4">
+      </video>
+      <div class="shade"></div>
+      <h1>LET‘S BEGIN</h1>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Ignite Your Gaming Passion</h2>
+        <p class="lede">Dynamic Backlighting for an Immersive Gaming Experience</p>
+        <div class="compare">
+          <img src="../shopify-data/files/WechatIMG733.webp" alt="Spectrum Glow">
+          <img class="after" src="../shopify-data/files/WechatIMG730.webp" alt="Aurora Green Glow">
+          <span class="left">Spectrum Glow</span>
+          <span class="right">Aurora Green Glow</span>
+          <input data-compare type="range" min="0" max="100" value="50" aria-label="Compare lighting">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:#0a1224">
+      <div class="wrap">
+        <h2>Features brand</h2>
+        <p class="lede">Brands You Know and Trust</p>
+        <div class="brands">
+          <img src="../shopify-data/files/cbd51b687d11f687508829450059f447.png" alt="Brand logo">
+          <img src="../shopify-data/files/dobe-296637-removebg-preview.png" alt="Brand logo">
+          <img src="../shopify-data/files/230c6213680e99c093f20c239965d056.png" alt="Brand logo">
+          <img src="../shopify-data/files/63ec0a5b8b4134b31cbd1fa2f106e62f.png" alt="Brand logo">
+          <img src="../shopify-data/files/f929b4219f1976457f911fce3b8dc739.png" alt="Brand logo">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap trust">
+        <article><img src="../shopify-data/files/truck.svg" alt=""><h3>Free Shipping</h3></article>
+        <article><img src="../shopify-data/files/icon_second.svg" alt=""><h3>Secure payment</h3></article>
+        <article><img src="../shopify-data/files/3.svg" alt=""><h3>Contact our experts</h3></article>
+        <article><img src="../shopify-data/files/5.svg" alt=""><h3>Free Returns</h3></article>
+        <article><img src="../shopify-data/files/4.svg" alt=""><h3>Trusted Service</h3></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div><h3>About us</h3><ul><li><a href="page.html?name=contact">Contact</a></li><li><a href="page.html?name=privacy">Privacy Policy</a></li></ul></div>
+      <div><h3>Categories</h3><ul><li><a href="page.html?name=trade">Trade & Repair</a></li><li><a href="collection.html?handle=used-consoles">Used Consoles</a></li></ul></div>
+      <div><h3>About our brand</h3><p><a href="mailto:info@gameoverleb.com">info@gameoverleb.com</a><br>03 44 03 87<br>Beirut, Lebanon<br>Hamra Street, Nehme Yafet</p></div>
+      <div class="socials"><a href="https://facebook.com" target="_blank" rel="noreferrer">Facebook</a><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a><a href="https://tiktok.com" target="_blank" rel="noreferrer">Tiktok</a></div>
+    </div>
+    <div class="wrap legal"><span>© 2026 Game Over</span><a href="page.html?name=privacy">Terms and Policies</a></div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/9613440387" target="_blank" rel="noreferrer" aria-label="WhatsApp">WA</a>
+
+  <div class="drawer" data-drawer-menu data-close><div class="panel menu"><button type="button" data-close-button>Close</button><div data-menu></div></div></div>
+  <div class="drawer" data-drawer-cart data-close><div class="panel right"><button type="button" data-close-button>Close</button><h2>Your cart</h2><div data-cart-lines></div><p>Total <strong data-cart-total>$0.00</strong></p><p>Checkout stays on the live store. This cart is saved only in this browser.</p></div></div>
+  <div class="search-modal" data-search data-close><div class="search-box"><h2>Search our store</h2><input data-search-input placeholder="Search products..."><div data-search-results></div></div></div>
+  <script src="app.js"></script>
+  <script>
+    const names = ["Mouse.svg","Headphones.webp","Keyboard.webp","PC.webp","Chairs_1.webp"];
+    const track = document.getElementById("marquee");
+    track.innerHTML = [...names, ...names, ...names, ...names].map((name) => `<img src="../shopify-data/files/${name}" alt="">`).join("");
+  </script>
+</body>
+</html>
