@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+  <title>Staff · Game Over</title>
+  <link rel="icon" href="assets/mark.webp">
+  <link rel="stylesheet" href="styles.css?v=46">
+  <link rel="stylesheet" href="admin.css?v=20">
+</head>
+<body class="admin-body">
+  <div class="admin-gate" id="admin-gate">
+    <form class="admin-signin" data-staff-login>
+      <img class="logo" src="assets/logo.webp" alt="">
+      <div>
+        <p class="admin-kicker">Staff</p>
+        <h1>Sign in</h1>
+        <p>This desk is separate from customer accounts.</p>
+      </div>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="username" required></label>
+      <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn pink" type="submit">Enter</button>
+      <p class="notice" data-gate-error></p>
+      <a href="account.html">Customer sign in</a>
+    </form>
+    <section class="admin-signin" data-staff-blocked hidden>
+      <img class="logo" src="assets/logo.webp" alt="">
+      <div>
+        <p class="admin-kicker">Staff</p>
+        <h1>Staff only</h1>
+        <p data-blocked-copy>This entrance is for staff. Customer accounts stay on the store.</p>
+      </div>
+      <a class="btn pink" href="index.html">Back to the store</a>
+      <button class="btn" type="button" data-staff-logout>Sign out</button>
+    </section>
+  </div>
+
+  <div class="admin-app" id="admin-app" hidden>
+    <aside class="admin-side">
+      <a class="admin-brand" href="index.html"><img class="logo" src="assets/logo.webp" alt="Game Over"></a>
+      <nav class="admin-nav" data-admin-nav>
+        <button type="button" data-panel="overview" class="is-current">Overview</button>
+        <button type="button" data-panel="products">Products</button>
+        <button type="button" data-panel="orders">Orders</button>
+        <button type="button" data-panel="customers">Customers</button>
+        <button type="button" data-panel="content">Content</button>
+      </nav>
+      <div class="admin-side-foot">
+        <p data-staff-name></p>
+        <button type="button" data-staff-logout>Sign out</button>
+      </div>
+    </aside>
+    <div class="admin-workspace">
+      <header class="admin-top">
+        <div>
+          <p class="admin-kicker" data-kicker>Overview</p>
+          <h1 data-title>Store</h1>
+        </div>
+        <a href="index.html">View store</a>
+      </header>
+      <main class="admin-main" id="admin-root"></main>
+    </div>
+  </div>
+  <script src="admin.js?v=20"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"58b800e1e4b043d8b65a3c271c6da58a","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

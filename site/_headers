@@ -1,0 +1,23 @@
+/
+  Cache-Control: public, max-age=300
+
+/*.html
+  Cache-Control: public, max-age=300
+
+/styles.css
+  Cache-Control: public, max-age=300
+
+/app.js
+  Cache-Control: public, max-age=300
+
+/admin.js
+  Cache-Control: public, max-age=300
+
+/admin.css
+  Cache-Control: public, max-age=300
+
+/data/*
+  Cache-Control: public, max-age=3600
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

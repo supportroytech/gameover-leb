@@ -2,32 +2,87 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
   <title>Collection · Game Over</title>
-  <link rel="icon" href="assets/mark.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="assets/mark.webp">
+  <link rel="stylesheet" href="styles.css?v=46">
 </head>
 <body data-page="collection" data-scroll>
-  <div class="announcement"><button type="button" data-announce-prev aria-label="Previous">‹</button><p data-announce></p><button type="button" data-announce-next aria-label="Next">›</button></div>
   <header class="site-header">
-    <button class="icon-btn" type="button" data-open-menu aria-label="Menu">☰</button>
-    <a href="index.html"><img class="logo" src="assets/logo.png" alt="Game Over"></a>
+    <button class="icon-btn" type="button" data-open-menu aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
+    <a class="logo-link" href="index.html"><img class="logo" src="assets/logo.webp" alt="Game Over"></a>
     <div class="header-actions">
-      <button class="icon-btn" type="button" data-open-search aria-label="Search">⌕</button>
-      <button class="icon-btn" type="button" data-open-cart aria-label="Cart">👜</button>
-      <span class="cart-count" data-cart-count>0</span>
+      <a class="icon-btn" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.25" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M5.5 19.2c1.4-2.6 3.7-3.9 6.5-3.9s5.1 1.3 6.5 3.9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></a>
+      <button class="icon-btn" type="button" data-open-search aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.25" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M15.8 15.8 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn cart-btn" type="button" data-open-cart aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2.2l1.7 9.2a1.6 1.6 0 0 0 1.6 1.3h8.7a1.6 1.6 0 0 0 1.55-1.2L20.4 8H7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19.2" r="1.15" fill="currentColor"/><circle cx="17" cy="19.2" r="1.15" fill="currentColor"/></svg><span class="cart-count is-empty" data-cart-count>0</span></button>
     </div>
   </header>
   <main class="section"><div class="wrap">
     <h1 data-collection-title>Collection</h1>
     <p class="lede" data-collection-count></p>
+    <form class="shop-filters" data-shop-filters>
+      <input name="q" placeholder="Search items" aria-label="Search items">
+      <input name="min" type="number" min="0" step="1" placeholder="Min $" aria-label="Minimum price">
+      <input name="max" type="number" min="0" step="1" placeholder="Max $" aria-label="Maximum price">
+      <select name="released" aria-label="Released">
+        <option value="">Released</option>
+        <option value="newest">Newest</option>
+        <option value="oldest">Oldest</option>
+      </select>
+      <button class="btn btn-small" type="submit">Apply</button>
+    </form>
     <div class="catalog" data-catalog></div>
     <div class="pager" data-pager></div>
   </div></main>
-  <footer class="site-footer"><div class="wrap legal"><a href="index.html">Game Over</a><a href="page.html?name=contact">Contact</a></div></footer>
-  <div class="drawer" data-drawer-menu data-close><div class="panel menu"><button type="button" data-close-button>Close</button><div data-menu></div></div></div>
-  <div class="drawer" data-drawer-cart data-close><div class="panel right"><button type="button" data-close-button>Close</button><h2>Your cart</h2><div data-cart-lines></div><p>Total <strong data-cart-total>$0.00</strong></p></div></div>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a href="index.html"><img class="logo" src="assets/logo.webp" alt="Game Over"></a>
+        <p><a class="footer-location" href="https://www.google.com/maps/search/?api=1&query=Hamra%20Street%2C%20Nehme%20Yafet%2C%20Beirut%2C%20Lebanon" target="_blank" rel="noreferrer">Hamra Street, Nehme Yafet<br>Beirut, Lebanon</a></p>
+      </div>
+      <div>
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="collection.html?handle=ps5-games">PS5 Games</a></li>
+          <li><a href="collection.html?handle=ps4-games">PS4 Games</a></li>
+          <li><a href="collection.html?handle=ps5-games-used">Used PS5 Games</a></li>
+          <li><a href="collection.html?handle=used-ps4-games">Used PS4 Games</a></li>
+          <li><a href="collection.html?handle=used-consoles">Used Consoles</a></li>
+          <li><a href="collection.html?handle=gaming-section">Gaming Section</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Help</h3>
+        <ul>
+          <li><a href="page.html?name=contact">Contact</a></li>
+          <li><a href="page.html?name=trade">Trade &amp; Repair</a></li>
+          <li><a href="page.html?name=privacy">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:info@gameoverleb.com">info@gameoverleb.com</a></li>
+          <li><a href="tel:+9613440387">03 44 03 87</a></li>
+          <li><a href="https://wa.me/9613440387" target="_blank" rel="noreferrer">WhatsApp</a></li>
+        </ul>
+        <div class="socials">
+          <a href="https://www.facebook.com/share/1FH1KgAqg9/" target="_blank" rel="noreferrer">Facebook</a>
+          <a href="https://www.instagram.com/gameoverlebb" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://www.tiktok.com/@gameoverleb" target="_blank" rel="noreferrer">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap legal"><span>© 2026 Game Over</span><a href="page.html?name=privacy">Terms and Policies</a></div>
+  </footer>
+  <a class="whatsapp" href="https://wa.me/9613440387?text=Hi%20Game%20Over%2C%20I%20would%20like%20some%20help." target="_blank" rel="noreferrer">
+    <svg viewBox="0 0 720 720" aria-hidden="true"><path fill="#fff" d="M360,0C161.18,0,0,161.18,0,360c0,65.41,17.45,126.75,47.94,179.61L0,720l187.02-44.21c51.34,28.18,110.28,44.21,172.98,44.21,198.82,0,360-161.18,360-360S558.82,0,360,0ZM360,655.52c-60.17,0-116.13-17.98-162.82-48.87l-110.49,28.14,30.99-105.61c-33.53-47.93-53.2-106.26-53.2-169.19,0-163.21,132.31-295.52,295.52-295.52s295.52,132.31,295.52,295.52-132.31,295.52-295.52,295.52Z"/><path fill="#fff" d="M444.35,407.52l87.1,41.06c4,1.88,6.56,5.94,6.2,10.34-.94,11.46-5.54,34.43-26.13,55.02-58.12,58.12-162.49-7.64-166.74-10.18-25.67-13.79-50.06-32.24-73.19-55.36-23.12-23.12-41.58-47.52-55.37-73.19-2.55-4.24-68.31-108.61-10.18-166.74,20.59-20.59,43.56-25.19,55.02-26.13,4.41-.36,8.46,2.2,10.34,6.2l41.07,87.1c1.94,4.12,1.09,9.02-2.13,12.24l-30.61,30.61c-6.62,6.62-8.56,16.93-4,25.11,11.17,20.03,26.19,39.32,43.59,57.07,17.75,17.4,37.04,32.43,57.07,43.59,8.18,4.56,18.48,2.62,25.11-4l30.61-30.61c3.22-3.22,8.12-4.08,12.24-2.13Z"/></svg>
+    <span>Chat on WhatsApp</span>
+  </a>
+  <div class="drawer" data-drawer-menu data-close><div class="panel menu"><div class="panel-head"><h2>Menu</h2><button class="icon-btn" type="button" data-close-button aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button></div><div data-menu></div></div></div>
+  <div class="drawer" data-drawer-cart data-close><div class="panel right"><div class="panel-head"><h2>Your cart</h2><button class="icon-btn" type="button" data-close-button aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button></div><div data-cart-lines></div><div class="cart-foot"><p>Total <strong data-cart-total>$0.00</strong></p><form class="checkout" data-checkout><p data-checkout-summary hidden></p><input name="name" placeholder="Name" autocomplete="name" required><input name="email" type="email" placeholder="Email" autocomplete="email" required><input name="phone" placeholder="Phone" autocomplete="tel" required><input name="address" placeholder="Delivery address" autocomplete="street-address" required><button class="btn pink" type="submit">Order on WhatsApp</button><p data-checkout-note>Sign in to save your address for the next order.</p></form></div></div></div>
   <div class="search-modal" data-search data-close><div class="search-box"><h2>Search our store</h2><input data-search-input placeholder="Search products..."><div data-search-results></div></div></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=46"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"58b800e1e4b043d8b65a3c271c6da58a","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
