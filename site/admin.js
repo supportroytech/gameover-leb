@@ -5,6 +5,7 @@ let productQuery = "";
 let productCondition = "new";
 let productType = "";
 let productTypes = [];
+let productCategories = [];
 
 async function api(path, options = {}) {
   const isForm = options.body instanceof FormData;
@@ -144,7 +145,7 @@ function productForm(product = {}) {
 }
 
 function categoryFilters() {
-  const options = [`<option value="">All categories</option>`, ...productTypes.map((type) => `<option value="${escapeHtml(type)}"${type === productType ? " selected" : ""}>${escapeHtml(type)}</option>`)];
+  const options = [`<option value="">All categories</option>`, ...productCategories.map((category) => `<option value="${escapeHtml(category.value)}"${category.value === productType ? " selected" : ""}>${escapeHtml(category.label)}</option>`)];
   return `<label class="category-filter"><span>Category</span><select id="product-type">${options.join("")}</select></label>`;
 }
 
@@ -153,7 +154,10 @@ async function renderProducts() {
   if (productType) params.set("type", productType);
   const data = await api(`/api/admin/products?${params}`);
   productTypes = data.types || [];
-  if (productType && !productTypes.includes(productType)) productType = "";
+  productCategories = Array.isArray(data.categories) && data.categories.length
+    ? data.categories
+    : productTypes.map((type) => ({ value: type, label: type }));
+  if (productType && !productCategories.some((category) => category.value === productType)) productType = "";
   const emptyLabel = productType ? `${productCondition} products in ${productType}` : `${productCondition} products`;
   root.innerHTML = `<p class="notice">New products use the store frame.</p>${productForm()}
     <div class="admin-tools">
@@ -183,6 +187,7 @@ async function renderProducts() {
     button.onclick = () => {
       if (button.dataset.condition === productCondition) return;
       productCondition = button.dataset.condition === "used" ? "used" : "new";
+      productType = "";
       productPage = 1;
       renderProducts();
     };

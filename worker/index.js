@@ -659,6 +659,15 @@ async function summary(env) {
 __name(summary, "summary");
 var NEW_PRODUCT_SQL = "instr(lower(handle), '-used') = 0 AND instr(lower(type), 'used') = 0";
 var USED_PRODUCT_SQL = "instr(lower(handle), '-used') > 0 OR instr(lower(type), 'used') > 0";
+var USED_ADMIN_CATEGORIES = [
+  { value: "ps4-games", label: "PS4 Games", match: "lower(type) = 'ps4 games used'" },
+  { value: "ps5-games", label: "PS5 Games", match: "lower(type) = 'ps5 games used'" },
+  { value: "ps4-consoles", label: "PS4 Consoles", match: "lower(type) = 'used consoles' AND (instr(lower(handle), 'ps4') > 0 OR instr(lower(title), 'ps4') > 0)" },
+  { value: "ps5-consoles", label: "PS5 Consoles", match: "lower(type) = 'used consoles' AND (instr(lower(handle), 'ps5') > 0 OR instr(lower(title), 'ps5') > 0)" },
+  { value: "xbox-consoles", label: "Xbox Consoles", match: "lower(type) = 'used consoles' AND (instr(lower(handle), 'xbox') > 0 OR instr(lower(title), 'xbox') > 0)" },
+  { value: "quest", label: "Meta Quest", match: "lower(type) = 'used consoles' AND (instr(lower(handle), 'quest') > 0 OR instr(lower(title), 'quest') > 0)" },
+  { value: "other-games", label: "Other used games", match: "trim(ifnull(type, '')) = ''" }
+];
 function adminTypeList() {
   const types = /* @__PURE__ */ new Set(["Used Consoles", "Nintendo Consoles"]);
   for (const group of Object.values(CATALOG_GROUPS)) {
@@ -673,15 +682,23 @@ async function adminProducts(url, env) {
   const condition = url.searchParams.get("condition") === "used" ? "used" : "new";
   const size = 20;
   const conditionSql = condition === "used" ? USED_PRODUCT_SQL : NEW_PRODUCT_SQL;
-  const filters = [conditionSql];
+  const filters = [`(${conditionSql})`];
   const binds = [];
-  const typeRows = await env.DB.prepare(`SELECT DISTINCT type AS type FROM products WHERE ${conditionSql} AND trim(type) != '' ORDER BY type COLLATE NOCASE`).all();
+  const typeRows = await env.DB.prepare(`SELECT DISTINCT type AS type FROM products WHERE (${conditionSql}) AND trim(type) != '' ORDER BY type COLLATE NOCASE`).all();
   const categoryTypes = (typeRows.results || []).map((row) => String(row.type || "")).filter(Boolean);
   const requestedType = clean(url.searchParams.get("type"), 120);
-  const category = categoryTypes.find((type) => type.toLowerCase() === requestedType.toLowerCase()) || "";
-  if (category) {
-    filters.push("type = ?");
-    binds.push(category);
+  const categories = condition === "used"
+    ? USED_ADMIN_CATEGORIES.map(({ value, label }) => ({ value, label }))
+    : categoryTypes.map((type) => ({ value: type, label: type }));
+  const usedCategory = condition === "used" ? USED_ADMIN_CATEGORIES.find((category) => category.value === requestedType) : null;
+  if (usedCategory) {
+    filters.push(`(${usedCategory.match})`);
+  } else {
+    const category = categoryTypes.find((type) => type.toLowerCase() === requestedType.toLowerCase()) || "";
+    if (category) {
+      filters.push("type = ?");
+      binds.push(category);
+    }
   }
   if (q) {
     const like = `%${q}%`;
@@ -690,14 +707,15 @@ async function adminProducts(url, env) {
   }
   const { results } = await env.DB.prepare(
     `SELECT handle, title, type, price, compare_at, image, blurb, visible, in_stock, updated_at
-     FROM products WHERE ${filters.join(" AND ")} ORDER BY CASE WHEN in_stock = 0 THEN 1 ELSE 0 END, updated_at DESC LIMIT ? OFFSET ?`
+     FROM products WHERE ${filters.join(" AND ")} ORDER BY CASE WHEN in_stock = 0 THEN 1 ELSE 0 END, lower(type), title COLLATE NOCASE LIMIT ? OFFSET ?`
   ).bind(...binds, size + 1, (page - 1) * size).all();
   const rows = results || [];
   return json({
     products: rows.slice(0, size).map(asProduct),
     page,
     more: rows.length > size,
-    types: categoryTypes
+    types: categoryTypes,
+    categories
   });
 }
 __name(adminProducts, "adminProducts");

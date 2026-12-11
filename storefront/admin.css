@@ -88,7 +88,7 @@
 .category-filter { display: flex; align-items: center; gap: 8px; margin: 0; }
 .category-filter span { color: var(--muted); font-size: 13px; }
 .category-filter select {
-  width: min(240px, 70vw);
+  width: min(280px, 70vw);
   height: 40px;
   border: 1px solid var(--line);
   border-radius: 12px;
