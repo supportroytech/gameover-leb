@@ -158,6 +158,7 @@
 .agha-rule h2 { margin: 0; font-size: 18px; }
 .agha-rule header p, .agha-row small, .agha-choice small { margin: 4px 0 0; color: var(--muted); }
 .agha-row, .agha-choice label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); }
+.agha-row--info { padding-left: 2px; }
 .agha-row span, .agha-choice label { display: grid; gap: 2px; }
 .agha-choice { margin: 0; padding: 8px 0 0; border: 0; border-top: 1px solid var(--line); }
 .agha-choice legend { padding: 0; font-size: 14px; }

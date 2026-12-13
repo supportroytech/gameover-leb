@@ -711,7 +711,7 @@ async function adminProducts(url, env) {
   }
   const { results } = await env.DB.prepare(
     `SELECT handle, title, type, price, compare_at, image, blurb, visible, in_stock, updated_at
-     FROM products WHERE ${filters.join(" AND ")} ORDER BY CASE WHEN in_stock = 0 THEN 1 ELSE 0 END, lower(type), title COLLATE NOCASE LIMIT ? OFFSET ?`
+     FROM products WHERE ${filters.join(" AND ")} ORDER BY updated_at DESC, title COLLATE NOCASE LIMIT ? OFFSET ?`
   ).bind(...binds, size + 1, (page - 1) * size).all();
   const rows = results || [];
   return json({
@@ -1002,7 +1002,7 @@ async function storeProducts(env) {
   const products = [];
   for (let offset = 0; ; offset += 500) {
     const { results } = await env.DB.prepare(
-      "SELECT handle, title, type, price FROM products ORDER BY handle LIMIT 500 OFFSET ?"
+      "SELECT handle, title, type, price, updated_at FROM products ORDER BY handle LIMIT 500 OFFSET ?"
     ).bind(offset).all();
     const page = results || [];
     products.push(...page);
@@ -1018,6 +1018,7 @@ __name(roundMoney, "roundMoney");
 async function matchAghaPrices(request, env) {
   const body = await readJson(request);
   if (body.apply === true) return applyAghaChoices(body, env);
+  const scope = body.scope === "new" ? "new" : "sync";
   let agha;
   try {
     agha = await aghaListings();
@@ -1032,12 +1033,8 @@ async function matchAghaPrices(request, env) {
     byName.set(listing.name, list);
   }
   const drops = [];
-  const increases = [];
-  let considered = 0;
-  let unchanged = 0;
-  let ignored = 0;
-  let unmatched = 0;
-  let several = 0;
+  const raised = [];
+  const unmatchedItems = [];
   const ours = await storeProducts(env);
   for (const product of ours) {
     const handle = String(product.handle || "");
@@ -1045,47 +1042,64 @@ async function matchAghaPrices(request, env) {
     const type = String(product.type || "");
     const text = `${type} ${title}`;
     if (isUsedText(text, handle) || PROTECTED_HANDLES.has(handle)) continue;
-    considered += 1;
+    const from = roundMoney(Number(product.price));
     const name = listingName(title);
     const platform = platformOf(text);
     const offers = priceOffers(byName.get(name) || []).filter((offer) => !offer.used);
     const compatible = offers.filter((offer) => !offer.platform || !platform || offer.platform === platform);
-    if (!name || !compatible.length) {
-      unmatched += 1;
+    const matched = Boolean(name && compatible.length);
+    if (!matched) {
+      if (scope === "new") {
+        unmatchedItems.push({
+          handle,
+          title,
+          type,
+          from,
+          updated_at: String(product.updated_at || "")
+        });
+      }
       continue;
     }
+    if (scope !== "sync") continue;
     const prices = [...new Set(compatible.map((offer) => offer.to))];
-    if (prices.length > 1) {
-      several += 1;
-      continue;
-    }
-    const from = roundMoney(Number(product.price));
+    if (prices.length > 1) continue;
     const to = prices[0];
     const drop = roundMoney(from - to);
-    if (drop === 0) unchanged += 1;
-    else if (drop > 0 && drop < AGHA_DROP_SHOW) ignored += 1;
-    else if (drop >= AGHA_DROP_SHOW) drops.push({ handle, title, type, from, offers: compatible.filter((offer) => offer.to === to).slice(0, 1) });
-    else increases.push([handle, to]);
-  }
-  if (increases.length) {
-    const now = (/* @__PURE__ */ new Date()).toISOString();
-    for (let index = 0; index < increases.length; index += 40) {
-      const slice = increases.slice(index, index + 40);
-      await env.DB.batch(slice.map(([handle, price]) => env.DB.prepare(
-        "UPDATE products SET price = ?, updated_at = ? WHERE handle = ?"
-      ).bind(price, now, handle)));
+    if (drop >= AGHA_DROP_SHOW) {
+      drops.push({ handle, title, type, from, to, offers: compatible.filter((offer) => offer.to === to).slice(0, 1) });
+    } else if (drop < 0) {
+      raised.push({ handle, title, type, from, to });
     }
   }
+  if (scope === "sync" && raised.length) {
+    const now = (/* @__PURE__ */ new Date()).toISOString();
+    for (let index = 0; index < raised.length; index += 40) {
+      const slice = raised.slice(index, index + 40);
+      await env.DB.batch(slice.map((item) => env.DB.prepare(
+        "UPDATE products SET price = ?, updated_at = ? WHERE handle = ?"
+      ).bind(item.to, now, item.handle)));
+    }
+  }
+  const byRecent = (a, b) => String(b.updated_at || "").localeCompare(String(a.updated_at || "")) || a.title.localeCompare(b.title);
+  unmatchedItems.sort(byRecent);
   drops.sort((a, b) => a.title.localeCompare(b.title));
+  raised.sort((a, b) => a.title.localeCompare(b.title));
+  const UNMATCHED_SHOW = 80;
+  if (scope === "new") {
+    return json({
+      ok: true,
+      scope: "new",
+      rules: {
+        unmatched: unmatchedItems.slice(0, UNMATCHED_SHOW),
+        unmatchedTotal: unmatchedItems.length
+      }
+    });
+  }
   return json({
     ok: true,
-    considered,
-    raised: increases.length,
-    ignored,
-    unchanged,
-    unmatched,
-    several,
-    rules: { drops }
+    scope: "sync",
+    raised: raised.length,
+    rules: { drops, raised }
   });
 }
 __name(matchAghaPrices, "matchAghaPrices");
@@ -1252,8 +1266,12 @@ function patchStoreCss(source) {
 function patchAdminCss(source) {
   const anchor = ".admin-tools .condition-switch button.is-current { background: #172033; color: #fff; }\n";
   const extra = ".category-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }\n.category-filter button {\n  border: 1px solid var(--line);\n  background: #fff;\n  color: #172033;\n  border-radius: 999px;\n  padding: 7px 12px;\n  font-size: 13px;\n}\n.category-filter button.is-current { background: #172033; color: #fff; border-color: #172033; }\n";
-  if (source.includes(".category-filter")) return source;
-  return once(source, anchor, anchor + extra);
+  let next = source;
+  if (!next.includes(".category-filter")) next = once(next, anchor, anchor + extra);
+  if (!next.includes(".agha-row--info")) {
+    next += "\n.agha-row--info { padding-left: 2px; }\n";
+  }
+  return next;
 }
 function patchAdminJs(source) {
   let next = once(source, 'let productCondition = "new";\nlet productTypes = [];', 'let productCondition = "new";\nlet productType = "";\nlet productTypes = [];');
@@ -1267,5 +1285,89 @@ function patchAdminJs(source) {
   const clickOld = '      renderProducts();\n    };\n  });\n  document.querySelector("#product-find").onclick = () => {';
   const clickNew = '      renderProducts();\n    };\n  });\n  root.querySelectorAll("[data-type]").forEach((button) => {\n    button.onclick = () => {\n      const next = button.dataset.type || "";\n      productType = next === productType ? "" : next;\n      productPage = 1;\n      renderProducts();\n    };\n  });\n  document.querySelector("#product-find").onclick = () => {';
   if (!next.includes('[data-type]')) next = once(next, clickOld, clickNew);
+  next = once(next, '<button class="btn" type="button" id="agha-prices">Match new Agha + $5</button>', '<button class="btn" type="button" id="agha-new" title="Lists your new catalog items that are not on Agha Station.">Find new (not on Agha)</button>\n      <button class="btn" type="button" id="agha-prices" title="For items already on Agha: raises your price to Agha + $5 and lists big drops to approve.">Sync prices (Agha + $5)</button>');
+  next = once(next, '  document.querySelector("#agha-prices").onclick = matchAghaPrices;', '  document.querySelector("#agha-new").onclick = () => runAghaCheck("new");\n  document.querySelector("#agha-prices").onclick = () => runAghaCheck("sync");');
+  if (!next.includes("function runAghaCheck")) {
+    next = once(next, "async function matchAghaPrices() {", `function aghaInfoRow(item, detail) {
+  return \`<div class="agha-row agha-row--info" data-agha-item><span><strong>\${escapeHtml(item.title)}</strong><small>\${escapeHtml(item.type || "No type")} · \${money(item.from)}\${detail ? \` · \${detail}\` : ""}\</small></span></div>\`;
+}
+function aghaNewReport(preview) {
+  const rules = preview.rules || {};
+  const unmatched = rules.unmatched || [];
+  const extra = Math.max(0, (rules.unmatchedTotal || unmatched.length) - unmatched.length);
+  if (!unmatched.length) return \`<p class="notice">Every new catalog item matched something on Agha Station.</p>\`;
+  const rows = unmatched.map((item) => aghaInfoRow(item, escapeHtml(item.handle))).join("");
+  return \`<div class="agha-review"><div class="agha-review-bar"><input data-agha-filter placeholder="Filter list"></div><section class="agha-rule" data-agha-group="unmatched"><header><div><h2>Not on Agha (\${rules.unmatchedTotal ?? unmatched.length})</h2><p>Set prices yourself for these.\${extra ? \` \${extra} more not shown (newest first).\` : ""}</p></div></header>\${rows}</section></div>\`;
+}
+function aghaSyncReport(preview) {
+  const rules = preview.rules || {};
+  const drops = rules.drops || [];
+  const raised = rules.raised || [];
+  const dropRows = drops.map((item) => {
+    const price = item.to ?? item.offers?.[0]?.to;
+    return \`<label class="agha-row" data-agha-item><input type="checkbox" data-agha-choice data-handle="\${escapeHtml(item.handle)}" data-price="\${price}"><span><strong>\${escapeHtml(item.title)}</strong><small>\${escapeHtml(item.type || "No type")} · \${money(item.from)} → \${money(price)}</small></span></label>\`;
+  }).join("");
+  const raisedRows = raised.map((item) => aghaInfoRow(item, \`\${money(item.from)} → \${money(item.to)} (saved)\`)).join("");
+  const sections = [];
+  if (raised.length) sections.push(\`<section class="agha-rule" data-agha-group="raised"><header><div><h2>Raised to Agha + $5 (\${raised.length})</h2><p>These were below Agha + $5 and were updated automatically.</p></div></header>\${raisedRows}</section>\`);
+  if (drops.length) sections.push(\`<section class="agha-rule" data-agha-group="drops"><header><div><h2>Lower price ($4+ drop) (\${drops.length})</h2><p>Tick the ones you want to lower, then save.</p></div><div class="row-actions"><button type="button" data-agha-all="drops">Select all</button><button type="button" data-agha-none="drops">Select none</button></div></header>\${dropRows}</section>\`);
+  if (!sections.length) return \`<p class="notice">No price needed raising or lowering for matched items.</p>\`;
+  const saveBar = drops.length
+    ? \`<div class="agha-review-bar"><input data-agha-filter placeholder="Filter lists"><button class="btn pink" type="button" data-agha-save>Save chosen drops</button></div>\`
+    : \`<div class="agha-review-bar"><input data-agha-filter placeholder="Filter lists"></div>\`;
+  return \`<div class="agha-review">\${saveBar}\${sections.join("")}</div>\`;
+}
+function bindAghaReview(review) {
+  const save = review.querySelector("[data-agha-save]");
+  if (save) save.onclick = () => saveAghaChoices(review);
+  review.querySelectorAll("[data-agha-all]").forEach((control) => {
+    control.onclick = () => {
+      const group = review.querySelector(\`[data-agha-group="\${control.dataset.aghaAll}"]\`);
+      group?.querySelectorAll('input[type="checkbox"]').forEach((box) => { box.checked = true; });
+    };
+  });
+  review.querySelectorAll("[data-agha-none]").forEach((control) => {
+    control.onclick = () => review.querySelectorAll(\`[data-agha-group="\${control.dataset.aghaNone}"] input[type="checkbox"]\`).forEach((box) => { box.checked = false; });
+  });
+  const filter = review.querySelector("[data-agha-filter]");
+  if (filter) filter.oninput = () => {
+    const query = filter.value.trim().toLowerCase();
+    review.querySelectorAll("[data-agha-item]").forEach((row) => {
+      row.hidden = query.length > 0 && !row.textContent.toLowerCase().includes(query);
+    });
+  };
+}
+async function runAghaCheck(scope) {
+  const note = document.querySelector("#agha-note");
+  const review = document.querySelector("#agha-review");
+  const newButton = document.querySelector("#agha-new");
+  const syncButton = document.querySelector("#agha-prices");
+  newButton.disabled = true;
+  syncButton.disabled = true;
+  review.innerHTML = "";
+  note.textContent = scope === "new" ? "Looking for catalog items not on Agha Station..." : "Syncing matched items with Agha + $5...";
+  try {
+    const preview = await api("/api/admin/prices/agha", { method: "POST", body: { scope } });
+    if (scope === "new") {
+      const total = preview.rules?.unmatchedTotal ?? 0;
+      const shown = (preview.rules?.unmatched || []).length;
+      note.textContent = total ? \`\${total} item\${total === 1 ? "" : "s"} not on Agha\${total > shown ? \` (showing \${shown} newest)\` : ""}.\` : "All new catalog items appear on Agha Station.";
+      review.innerHTML = aghaNewReport(preview);
+    } else {
+      const drops = (preview.rules?.drops || []).length;
+      const raised = preview.raised ?? (preview.rules?.raised || []).length;
+      note.textContent = \`Raised \${raised} price\${raised === 1 ? "" : "s"}. \${drops} waiting to lower (if you choose).\`;
+      review.innerHTML = aghaSyncReport(preview);
+    }
+    bindAghaReview(review);
+  } catch (error) {
+    if (!error.silent) note.textContent = error.message;
+  } finally {
+    newButton.disabled = false;
+    syncButton.disabled = false;
+  }
+}
+async function matchAghaPrices() {`);
+  }
   return next;
 }
