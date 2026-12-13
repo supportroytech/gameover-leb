@@ -775,8 +775,8 @@ form.account-panel { display: grid; gap: 12px; }
 .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
 @media (max-width: 800px) { .account-layout { grid-template-columns: 1fr; gap: 20px; } }
 .cart-foot { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-.cart-foot p { display: flex; justify-content: space-between; margin: 0 0 8px; }
-.cart-foot p + p { display: block; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.cart-foot > p { display: flex; justify-content: space-between; margin: 0 0 8px; }
+.cart-foot [data-cart-delivery-row] { color: var(--muted); font-size: 14px; }
 
 .catalog { display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px; }
 .catalog .card { flex-basis: auto; }

@@ -1,4 +1,5 @@
 const FILES = "../shopify-data/files/";
+const DELIVERY_FEE = 5;
 let ANNOUNCEMENTS = [
   "🎧 Welcome to Game Over",
   "⌨️ Shop our latest collection",
@@ -302,10 +303,19 @@ function paintCart() {
   });
   const list = document.querySelector("[data-cart-lines]");
   if (!list) return;
-  const total = items.reduce((sum, item) => sum + Number(item.price || 0) * item.qty, 0);
+  const subtotal = items.reduce((sum, item) => sum + Number(item.price || 0) * item.qty, 0);
+  const delivery = items.length ? DELIVERY_FEE : 0;
+  const total = subtotal + delivery;
   list.innerHTML = items.length
     ? items.map((item) => `<div class="cart-line"><img src="${media(item.image)}" alt=""><div><strong>${escapeHtml(item.title)}</strong><p>${money(item.price)} × ${item.qty}</p></div><button data-remove="${escapeHtml(item.handle)}">Remove</button></div>`).join("")
     : "<p class=\"cart-empty\">Your cart is empty</p>";
+  const subtotalNode = document.querySelector("[data-cart-subtotal]");
+  if (subtotalNode) subtotalNode.textContent = money(subtotal);
+  const deliveryNode = document.querySelector("[data-cart-delivery]");
+  if (deliveryNode) deliveryNode.textContent = money(delivery);
+  document.querySelectorAll("[data-cart-delivery-row]").forEach((node) => {
+    node.hidden = !items.length;
+  });
   const totalNode = document.querySelector("[data-cart-total]");
   if (totalNode) totalNode.textContent = money(total);
 }
@@ -559,9 +569,13 @@ function initChrome() {
     const digits = String(settings.whatsapp || "9613440387").replace(/\D/g, "") || "9613440387";
     const order = data.order;
     const lines = (order.items || []).map((item) => `• ${item.title} x${item.qty} — $${(Number(item.price) * item.qty).toFixed(2)}`);
+    const delivery = Number(order.delivery ?? DELIVERY_FEE);
+    const subtotal = Number(order.subtotal ?? Math.max(0, Number(order.total) - delivery));
     const text = [
       "Hello Game Over, I want to place this order:",
       ...lines,
+      `Subtotal: $${subtotal.toFixed(2)}`,
+      `Delivery: $${delivery.toFixed(2)}`,
       `Total: $${Number(order.total).toFixed(2)}`,
       `Name: ${order.name}`,
       `Phone: ${order.phone}`,

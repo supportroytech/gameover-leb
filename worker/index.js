@@ -437,7 +437,7 @@ var USED_PLAYSTATION_HANDLES = [
   "ps4-pro-used"
 ];
 function catalogHandle(value) {
-  return clean(value, 180).toLowerCase().replace(/[^a-z0-9-]/g, "");
+  return clean(value, 180).toLowerCase().replace(/[^a-z0-9_-]/g, "");
 }
 __name(catalogHandle, "catalogHandle");
 function catalogWhere(handle, url) {
@@ -603,7 +603,7 @@ async function placeOrder(request, env) {
   ).bind(...handles).all();
   const byHandle = new Map((results || []).map((row) => [String(row.handle), row]));
   const items = [];
-  let total = 0;
+  let subtotal = 0;
   for (const entry of requested) {
     const handle = clean(entry.handle, 180);
     const product = byHandle.get(handle);
@@ -611,10 +611,12 @@ async function placeOrder(request, env) {
     if (!product) continue;
     if (Number(product.in_stock) === 0) return json({ error: `${product.title} is out of stock.` }, 400);
     const price = Number(product.price) || 0;
-    total += price * qty;
+    subtotal += price * qty;
     items.push({ handle, title: product.title, price, image: product.image, qty });
   }
   if (!items.length) return json({ error: "Those products are no longer available" }, 400);
+  const delivery = 5;
+  const total = subtotal + delivery;
   if (sessionUser && (!sessionUser.address || !sessionUser.phone || sessionUser.phone !== phone)) {
     await env.DB.prepare("UPDATE users SET phone = ?, address = ? WHERE id = ?").bind(phone, address, sessionUser.id).run();
   }
@@ -626,6 +628,8 @@ async function placeOrder(request, env) {
   return json({
     order: {
       id,
+      subtotal,
+      delivery,
       total,
       name,
       email,
