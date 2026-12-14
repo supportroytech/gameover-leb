@@ -154,6 +154,7 @@
 .agha-review-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .agha-review-bar input,
 .agha-review-bar select { width: min(320px, 100%); background: #f7f9fc; color: #172033; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.agha-review-bar .btn.danger { background: #fff; color: #d1264d; border: 1px solid #f0b7c3; }
 .agha-rule { display: grid; gap: 8px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
 .agha-rule header { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
 .agha-rule h2 { margin: 0; font-size: 18px; }

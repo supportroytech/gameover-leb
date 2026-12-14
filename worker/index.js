@@ -1124,6 +1124,7 @@ async function matchAghaPrices(request, env) {
   const body = await readJson(request);
   if (body.apply === true) {
     if (body.action === "add") return applyAghaAdds(body, env);
+    if (body.action === "delete") return applyAghaDeletes(body, env);
     return applyAghaChoices(body, env);
   }
   const scope = body.scope === "new" ? "new" : body.scope === "ours" ? "ours" : "sync";
@@ -1136,6 +1137,7 @@ async function matchAghaPrices(request, env) {
   if (!agha.length) return json({ error: "Agha Station returned no prices." }, 502);
   const ours = await storeProducts(env);
   const SHOW = 80;
+  const OURS_SHOW = 200;
   if (scope === "new") {
     const missing = missingAghaItems(agha, ours);
     return json({
@@ -1153,7 +1155,7 @@ async function matchAghaPrices(request, env) {
       ok: true,
       scope: "ours",
       rules: {
-        unmatched: unmatched.slice(0, SHOW),
+        unmatched: unmatched.slice(0, OURS_SHOW),
         unmatchedTotal: unmatched.length
       }
     });
@@ -1263,6 +1265,29 @@ async function applyAghaAdds(body, env) {
   return json({ ok: true, added: rows.length });
 }
 __name(applyAghaAdds, "applyAghaAdds");
+async function applyAghaDeletes(body, env) {
+  const incoming = Array.isArray(body.handles) ? body.handles : [];
+  const handles = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const value of incoming) {
+    const handle = clean(value, 180).toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "");
+    if (!handle || seen.has(handle) || PROTECTED_HANDLES.has(handle)) continue;
+    if (isUsedText(handle, handle)) continue;
+    seen.add(handle);
+    handles.push(handle);
+  }
+  if (!handles.length) return json({ error: "Choose at least one item to delete." }, 400);
+  let deleted = 0;
+  for (let index = 0; index < handles.length; index += 40) {
+    const slice = handles.slice(index, index + 40);
+    const result = await env.DB.batch(slice.map((handle) => env.DB.prepare(
+      "DELETE FROM products WHERE handle = ?"
+    ).bind(handle)));
+    for (const row of result || []) deleted += Number(row?.meta?.changes || 0);
+  }
+  return json({ ok: true, deleted: deleted || handles.length, handles: handles.length });
+}
+__name(applyAghaDeletes, "applyAghaDeletes");
 
 // worker/index.ts
 var TYPES = {

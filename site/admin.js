@@ -289,6 +289,10 @@ function aghaNewReport(preview) {
   </div>`;
 }
 
+function aghaOursRow(item) {
+  return `<label class="agha-row" data-agha-item><input type="checkbox" data-agha-delete-choice data-handle="${escapeHtml(item.handle || "")}"><span><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.type || "No type")} · ${money(item.from)} · ${escapeHtml(item.handle || "")}</small></span></label>`;
+}
+
 function aghaOursReport(preview) {
   const rules = preview.rules || {};
   const unmatched = rules.unmatched || [];
@@ -296,8 +300,23 @@ function aghaOursReport(preview) {
   if (!unmatched.length) {
     return `<p class="notice">Every new catalog item matched something on Agha Station.</p>`;
   }
-  const rows = unmatched.map((item) => aghaInfoRow(item, escapeHtml(item.handle))).join("");
-  return `<div class="agha-review"><div class="agha-review-bar"><input data-agha-filter placeholder="Filter list"></div><section class="agha-rule" data-agha-group="ours"><header><div><h2>Not on Agha (${rules.unmatchedTotal ?? unmatched.length})</h2><p>Your new items Agha does not have. Used games and consoles are skipped. Set prices yourself for these.${extra ? ` ${extra} more not shown (newest first).` : ""}</p></div></header>${rows}</section></div>`;
+  const rows = unmatched.map((item) => aghaOursRow(item)).join("");
+  return `<div class="agha-review">
+    <div class="agha-review-bar">
+      <input data-agha-filter placeholder="Filter list">
+      <button class="btn danger" type="button" data-agha-delete-save>Delete chosen</button>
+    </div>
+    <section class="agha-rule" data-agha-group="ours">
+      <header>
+        <div>
+          <h2>Not on Agha (${rules.unmatchedTotal ?? unmatched.length})</h2>
+          <p>Your new items Agha does not have. Used games and consoles are skipped. Tick items, or Select all, then delete them from your catalog.${extra ? ` ${extra} more not shown (newest first).` : ""}</p>
+        </div>
+        <div class="row-actions"><button type="button" data-agha-all="ours">Select all</button><button type="button" data-agha-none="ours">Select none</button></div>
+      </header>
+      ${rows}
+    </section>
+  </div>`;
 }
 
 function aghaSyncReport(preview) {
@@ -330,6 +349,8 @@ function bindAghaReview(review) {
   if (save) save.onclick = () => saveAghaChoices(review);
   const addSave = review.querySelector("[data-agha-add-save]");
   if (addSave) addSave.onclick = () => saveAghaAdds(review);
+  const deleteSave = review.querySelector("[data-agha-delete-save]");
+  if (deleteSave) deleteSave.onclick = () => saveAghaDeletes(review);
   review.querySelectorAll("[data-agha-all]").forEach((control) => {
     control.onclick = () => {
       const group = review.querySelector(`[data-agha-group="${control.dataset.aghaAll}"]`);
@@ -458,6 +479,33 @@ async function saveAghaAdds(review) {
     await renderProducts();
     const done = document.querySelector("#agha-note");
     if (done) done.textContent = `Added ${result.added} item${result.added === 1 ? "" : "s"} from Agha.`;
+  } catch (error) {
+    if (!error.silent) note.textContent = error.message;
+    button.disabled = false;
+  }
+}
+
+async function saveAghaDeletes(review) {
+  const handles = [...review.querySelectorAll("[data-agha-delete-choice]:checked")]
+    .map((input) => input.dataset.handle || "")
+    .filter(Boolean);
+  const note = document.querySelector("#agha-note");
+  if (!handles.length) {
+    note.textContent = "Tick at least one item before deleting.";
+    return;
+  }
+  if (!confirm(`Delete ${handles.length} item${handles.length === 1 ? "" : "s"} from your catalog? This cannot be undone.`)) return;
+  const button = review.querySelector("[data-agha-delete-save]");
+  button.disabled = true;
+  try {
+    const result = await api("/api/admin/prices/agha", {
+      method: "POST",
+      body: { apply: true, action: "delete", handles },
+    });
+    productPage = 1;
+    await renderProducts();
+    const done = document.querySelector("#agha-note");
+    if (done) done.textContent = `Deleted ${result.deleted} item${result.deleted === 1 ? "" : "s"} not found on Agha.`;
   } catch (error) {
     if (!error.silent) note.textContent = error.message;
     button.disabled = false;
