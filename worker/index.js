@@ -970,6 +970,9 @@ __name(aghaListings, "aghaListings");
 function listingsFromAgha(product) {
   const title = String(product.title || "");
   const type = String(product.product_type || "");
+  const handle = String(product.handle || "");
+  const created = String(product.created_at || product.updated_at || "");
+  const image = Array.isArray(product.images) && product.images[0] ? String(product.images[0].src || "") : "";
   const variants = Array.isArray(product.variants) ? product.variants : [];
   const named = variants.filter((variant) => {
     const name = String(variant.title || "");
@@ -977,6 +980,7 @@ function listingsFromAgha(product) {
   });
   const sources = (named.length ? named : variants.slice(0, 1)).map((variant) => ({
     text: named.length ? `${title} ${type} ${variant.title}` : `${title} ${type}`,
+    label: named.length ? `${title} (${variant.title})` : title,
     name: listingName(named.length ? `${title} ${variant.title}` : title),
     price: Number(variant.price)
   }));
@@ -984,7 +988,12 @@ function listingsFromAgha(product) {
     platform: platformOf(source.text),
     used: isUsedText(source.text),
     name: source.name,
-    price: source.price
+    price: source.price,
+    title: source.label,
+    type,
+    handle,
+    image,
+    created_at: created
   }));
 }
 __name(listingsFromAgha, "listingsFromAgha");
@@ -1015,27 +1024,78 @@ function roundMoney(value) {
   return Math.round(value * 100) / 100;
 }
 __name(roundMoney, "roundMoney");
-async function matchAghaPrices(request, env) {
-  const body = await readJson(request);
-  if (body.apply === true) return applyAghaChoices(body, env);
-  const scope = body.scope === "new" ? "new" : "sync";
-  let agha;
-  try {
-    agha = await aghaListings();
-  } catch (error) {
-    return json({ error: error instanceof Error ? error.message : "Agha Station's catalog did not respond." }, 502);
+function platformsCompatible(left, right) {
+  return !left || !right || left === right;
+}
+__name(platformsCompatible, "platformsCompatible");
+function oursCoverListing(owned, listing) {
+  const platforms = owned.get(listing.name);
+  if (!platforms) return false;
+  for (const platform of platforms) {
+    if (platformsCompatible(platform, listing.platform)) return true;
   }
-  if (!agha.length) return json({ error: "Agha Station returned no prices." }, 502);
+  return false;
+}
+__name(oursCoverListing, "oursCoverListing");
+function missingAghaItems(agha, ours) {
+  const owned = /* @__PURE__ */ new Map();
+  for (const product of ours) {
+    const handle = String(product.handle || "");
+    const title = String(product.title || "");
+    const type = String(product.type || "");
+    const text = `${type} ${title}`;
+    if (isUsedText(text, handle) || PROTECTED_HANDLES.has(handle)) continue;
+    const name = listingName(title);
+    if (!name) continue;
+    const list = owned.get(name) || /* @__PURE__ */ new Set();
+    list.add(platformOf(text));
+    owned.set(name, list);
+  }
+  const missing = /* @__PURE__ */ new Map();
+  for (const listing of agha) {
+    if (listing.used || !listing.name) continue;
+    if (oursCoverListing(owned, listing)) continue;
+    const key = `${listing.name}|${listing.platform || ""}`;
+    const to = roundMoney(listing.price + AGHA_MARKUP);
+    const current = missing.get(key);
+    const created = String(listing.created_at || "");
+    if (!current) {
+      missing.set(key, {
+        title: listing.title || listing.name,
+        handle: listing.handle || "",
+        type: listing.type || "",
+        platform: listing.platform || "",
+        image: listing.image || "",
+        agha: roundMoney(listing.price),
+        to,
+        created_at: created
+      });
+      continue;
+    }
+    if (listing.price < current.agha) {
+      current.agha = roundMoney(listing.price);
+      current.to = to;
+      current.title = listing.title || current.title;
+      current.handle = listing.handle || current.handle;
+      current.type = listing.type || current.type;
+      current.image = listing.image || current.image;
+    }
+    if (created > String(current.created_at || "")) current.created_at = created;
+  }
+  return [...missing.values()].sort(
+    (a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")) || a.title.localeCompare(b.title)
+  );
+}
+__name(missingAghaItems, "missingAghaItems");
+function oursNotOnAgha(agha, ours) {
   const byName = /* @__PURE__ */ new Map();
   for (const listing of agha) {
+    if (listing.used || !listing.name) continue;
     const list = byName.get(listing.name) || [];
     list.push(listing);
     byName.set(listing.name, list);
   }
-  const drops = [];
-  const raised = [];
-  const unmatchedItems = [];
-  const ours = await storeProducts(env);
+  const unmatched = [];
   for (const product of ours) {
     const handle = String(product.handle || "");
     const title = String(product.title || "");
@@ -1046,21 +1106,78 @@ async function matchAghaPrices(request, env) {
     const name = listingName(title);
     const platform = platformOf(text);
     const offers = priceOffers(byName.get(name) || []).filter((offer) => !offer.used);
-    const compatible = offers.filter((offer) => !offer.platform || !platform || offer.platform === platform);
-    const matched = Boolean(name && compatible.length);
-    if (!matched) {
-      if (scope === "new") {
-        unmatchedItems.push({
-          handle,
-          title,
-          type,
-          from,
-          updated_at: String(product.updated_at || "")
-        });
+    const compatible = offers.filter((offer) => platformsCompatible(offer.platform, platform));
+    if (name && compatible.length) continue;
+    unmatched.push({
+      handle,
+      title,
+      type,
+      from,
+      updated_at: String(product.updated_at || "")
+    });
+  }
+  unmatched.sort((a, b) => String(b.updated_at || "").localeCompare(String(a.updated_at || "")) || a.title.localeCompare(b.title));
+  return unmatched;
+}
+__name(oursNotOnAgha, "oursNotOnAgha");
+async function matchAghaPrices(request, env) {
+  const body = await readJson(request);
+  if (body.apply === true) {
+    if (body.action === "add") return applyAghaAdds(body, env);
+    return applyAghaChoices(body, env);
+  }
+  const scope = body.scope === "new" ? "new" : body.scope === "ours" ? "ours" : "sync";
+  let agha;
+  try {
+    agha = await aghaListings();
+  } catch (error) {
+    return json({ error: error instanceof Error ? error.message : "Agha Station's catalog did not respond." }, 502);
+  }
+  if (!agha.length) return json({ error: "Agha Station returned no prices." }, 502);
+  const ours = await storeProducts(env);
+  const SHOW = 80;
+  if (scope === "new") {
+    const missing = missingAghaItems(agha, ours);
+    return json({
+      ok: true,
+      scope: "new",
+      rules: {
+        unmatched: missing.slice(0, SHOW),
+        unmatchedTotal: missing.length
       }
-      continue;
-    }
-    if (scope !== "sync") continue;
+    });
+  }
+  if (scope === "ours") {
+    const unmatched = oursNotOnAgha(agha, ours);
+    return json({
+      ok: true,
+      scope: "ours",
+      rules: {
+        unmatched: unmatched.slice(0, SHOW),
+        unmatchedTotal: unmatched.length
+      }
+    });
+  }
+  const byName = /* @__PURE__ */ new Map();
+  for (const listing of agha) {
+    const list = byName.get(listing.name) || [];
+    list.push(listing);
+    byName.set(listing.name, list);
+  }
+  const drops = [];
+  const raised = [];
+  for (const product of ours) {
+    const handle = String(product.handle || "");
+    const title = String(product.title || "");
+    const type = String(product.type || "");
+    const text = `${type} ${title}`;
+    if (isUsedText(text, handle) || PROTECTED_HANDLES.has(handle)) continue;
+    const from = roundMoney(Number(product.price));
+    const name = listingName(title);
+    const platform = platformOf(text);
+    const offers = priceOffers(byName.get(name) || []).filter((offer) => !offer.used);
+    const compatible = offers.filter((offer) => platformsCompatible(offer.platform, platform));
+    if (!name || !compatible.length) continue;
     const prices = [...new Set(compatible.map((offer) => offer.to))];
     if (prices.length > 1) continue;
     const to = prices[0];
@@ -1071,7 +1188,7 @@ async function matchAghaPrices(request, env) {
       raised.push({ handle, title, type, from, to });
     }
   }
-  if (scope === "sync" && raised.length) {
+  if (raised.length) {
     const now = (/* @__PURE__ */ new Date()).toISOString();
     for (let index = 0; index < raised.length; index += 40) {
       const slice = raised.slice(index, index + 40);
@@ -1080,21 +1197,8 @@ async function matchAghaPrices(request, env) {
       ).bind(item.to, now, item.handle)));
     }
   }
-  const byRecent = (a, b) => String(b.updated_at || "").localeCompare(String(a.updated_at || "")) || a.title.localeCompare(b.title);
-  unmatchedItems.sort(byRecent);
   drops.sort((a, b) => a.title.localeCompare(b.title));
   raised.sort((a, b) => a.title.localeCompare(b.title));
-  const UNMATCHED_SHOW = 80;
-  if (scope === "new") {
-    return json({
-      ok: true,
-      scope: "new",
-      rules: {
-        unmatched: unmatchedItems.slice(0, UNMATCHED_SHOW),
-        unmatchedTotal: unmatchedItems.length
-      }
-    });
-  }
   return json({
     ok: true,
     scope: "sync",
@@ -1126,6 +1230,39 @@ async function applyAghaChoices(body, env) {
   return json({ ok: true, updated: updates.length });
 }
 __name(applyAghaChoices, "applyAghaChoices");
+async function applyAghaAdds(body, env) {
+  const fallbackType = clean(body.type, 80);
+  const incoming = Array.isArray(body.items) ? body.items : [];
+  const chosen = /* @__PURE__ */ new Map();
+  for (const item of incoming) {
+    if (!item || typeof item !== "object") continue;
+    const record = item;
+    const handle = clean(record.handle, 180).toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "");
+    const title = clean(record.title, 180);
+    const type = clean(record.type, 80) || fallbackType;
+    const price = roundMoney(Number(record.price));
+    const image = clean(record.image, 300);
+    if (!handle || !title || !type) continue;
+    if (!Number.isFinite(price) || price < 0 || price > 2e4) continue;
+    if (isUsedText(`${type} ${title}`, handle) || PROTECTED_HANDLES.has(handle)) continue;
+    chosen.set(handle, { handle, title, type, price, image });
+  }
+  const rows = [...chosen.values()];
+  if (!rows.length) return json({ error: "Choose at least one item and a category." }, 400);
+  const now = (/* @__PURE__ */ new Date()).toISOString();
+  for (let index = 0; index < rows.length; index += 40) {
+    const slice = rows.slice(index, index + 40);
+    await env.DB.batch(slice.map((item) => env.DB.prepare(
+      `INSERT INTO products (handle, title, type, price, compare_at, image, blurb, visible, in_stock, updated_at)
+       VALUES (?, ?, ?, ?, NULL, ?, '', 1, 1, ?)
+       ON CONFLICT(handle) DO UPDATE SET
+         title = excluded.title, type = excluded.type, price = excluded.price,
+         image = excluded.image, visible = 1, in_stock = 1, updated_at = excluded.updated_at`
+    ).bind(item.handle, item.title, item.type, item.price, item.image, now)));
+  }
+  return json({ ok: true, added: rows.length });
+}
+__name(applyAghaAdds, "applyAghaAdds");
 
 // worker/index.ts
 var TYPES = {
@@ -1269,7 +1406,9 @@ function patchAdminCss(source) {
   let next = source;
   if (!next.includes(".category-filter")) next = once(next, anchor, anchor + extra);
   if (!next.includes(".agha-row--info")) {
-    next += "\n.agha-row--info { padding-left: 2px; }\n";
+    next += "\n.agha-row--info { padding-left: 2px; align-items: center; }\n.agha-row--info .btn { margin-left: auto; flex: 0 0 auto; }\n";
+  } else if (!next.includes(".agha-row--info .btn")) {
+    next += "\n.agha-row--info { align-items: center; }\n.agha-row--info .btn { margin-left: auto; flex: 0 0 auto; }\n";
   }
   return next;
 }
@@ -1285,7 +1424,8 @@ function patchAdminJs(source) {
   const clickOld = '      renderProducts();\n    };\n  });\n  document.querySelector("#product-find").onclick = () => {';
   const clickNew = '      renderProducts();\n    };\n  });\n  root.querySelectorAll("[data-type]").forEach((button) => {\n    button.onclick = () => {\n      const next = button.dataset.type || "";\n      productType = next === productType ? "" : next;\n      productPage = 1;\n      renderProducts();\n    };\n  });\n  document.querySelector("#product-find").onclick = () => {';
   if (!next.includes('[data-type]')) next = once(next, clickOld, clickNew);
-  next = once(next, '<button class="btn" type="button" id="agha-prices">Match new Agha + $5</button>', '<button class="btn" type="button" id="agha-new" title="Lists your new catalog items that are not on Agha Station.">Find new (not on Agha)</button>\n      <button class="btn" type="button" id="agha-prices" title="For items already on Agha: raises your price to Agha + $5 and lists big drops to approve.">Sync prices (Agha + $5)</button>');
+  next = once(next, '<button class="btn" type="button" id="agha-prices">Match new Agha + $5</button>', '<button class="btn" type="button" id="agha-new" title="Shows games, consoles, and devices Agha has that you do not.">Find new on Agha</button>\n      <button class="btn" type="button" id="agha-prices" title="For items already on Agha: raises your price to Agha + $5 and lists big drops to approve.">Sync prices (Agha + $5)</button>');
+  next = once(next, 'id="agha-new" title="Lists your new catalog items that are not on Agha Station.">Find new (not on Agha)</button>', 'id="agha-new" title="Shows games, consoles, and devices Agha has that you do not.">Find new on Agha</button>');
   next = once(next, '  document.querySelector("#agha-prices").onclick = matchAghaPrices;', '  document.querySelector("#agha-new").onclick = () => runAghaCheck("new");\n  document.querySelector("#agha-prices").onclick = () => runAghaCheck("sync");');
   if (!next.includes("function runAghaCheck")) {
     next = once(next, "async function matchAghaPrices() {", `function aghaInfoRow(item, detail) {

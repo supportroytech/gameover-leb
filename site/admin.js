@@ -167,7 +167,8 @@ async function renderProducts() {
       </div>
       <input id="product-search" placeholder="Search products" value="${escapeHtml(productQuery)}">
       <button class="btn" type="button" id="product-find">Search</button>
-      <button class="btn" type="button" id="agha-new" title="Lists your new catalog items that are not on Agha Station.">Find new (not on Agha)</button>
+      <button class="btn" type="button" id="agha-new" title="Shows new games, consoles, and devices Agha has that you do not. Tick to approve, then add.">Find new on Agha</button>
+      <button class="btn" type="button" id="agha-ours" title="Shows your new items that Agha does not have. Used items are skipped.">Not on Agha</button>
       <button class="btn" type="button" id="agha-prices" title="For items already on Agha: raises your price to Agha + $5 and lists big drops to approve.">Sync prices (Agha + $5)</button>
       ${categoryFilters()}
     </div>
@@ -207,6 +208,7 @@ async function renderProducts() {
   document.querySelector("#prev").onclick = () => { productPage -= 1; renderProducts(); };
   document.querySelector("#next").onclick = () => { productPage += 1; renderProducts(); };
   document.querySelector("#agha-new").onclick = () => runAghaCheck("new");
+  document.querySelector("#agha-ours").onclick = () => runAghaCheck("ours");
   document.querySelector("#agha-prices").onclick = () => runAghaCheck("sync");
   root.querySelectorAll("[data-stock]").forEach((button) => button.onclick = async () => {
     const inStock = button.dataset.next === "1";
@@ -238,7 +240,56 @@ function aghaInfoRow(item, detail) {
   return `<div class="agha-row agha-row--info" data-agha-item><span><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.type || "No type")} · ${money(item.from)}${detail ? ` · ${detail}` : ""}</small></span></div>`;
 }
 
+function platformLabel(platform) {
+  if (platform === "ps5") return "PS5";
+  if (platform === "ps4") return "PS4";
+  if (platform === "switch") return "Switch";
+  if (platform === "xbox") return "Xbox";
+  return "";
+}
+
+function aghaCategoryOptions() {
+  const types = [...productTypes];
+  return [`<option value="">Category if Agha has none</option>`, ...types.map((type) => `<option value="${escapeHtml(type)}">${escapeHtml(type)}</option>`)].join("");
+}
+
+function aghaMissingRow(item) {
+  const bits = [
+    item.type || platformLabel(item.platform) || "No category",
+    `Agha ${money(item.agha)}`,
+    `your price ${money(item.to)}`,
+  ].filter(Boolean);
+  return `<label class="agha-row" data-agha-item><input type="checkbox" data-agha-add-choice data-title="${escapeHtml(item.title || "")}" data-handle="${escapeHtml(item.handle || "")}" data-type="${escapeHtml(item.type || "")}" data-price="${item.to}" data-image="${escapeHtml(item.image || "")}"><span><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(bits.join(" · "))}</small></span></label>`;
+}
+
 function aghaNewReport(preview) {
+  const rules = preview.rules || {};
+  const unmatched = rules.unmatched || [];
+  const extra = Math.max(0, (rules.unmatchedTotal || unmatched.length) - unmatched.length);
+  if (!unmatched.length) {
+    return `<p class="notice">You already carry every new Agha game, console, and device we could match.</p>`;
+  }
+  const rows = unmatched.map((item) => aghaMissingRow(item)).join("");
+  return `<div class="agha-review">
+    <div class="agha-review-bar">
+      <input data-agha-filter placeholder="Filter list">
+      <select data-agha-fallback-type>${aghaCategoryOptions()}</select>
+      <button class="btn pink" type="button" data-agha-add-save>Add chosen</button>
+    </div>
+    <section class="agha-rule" data-agha-group="missing">
+      <header>
+        <div>
+          <h2>New on Agha (${rules.unmatchedTotal ?? unmatched.length})</h2>
+          <p>New games, consoles, and devices only — used skipped. Tick the ones to approve, pick a category if needed, then add.${extra ? ` ${extra} more not shown (newest first).` : ""}</p>
+        </div>
+        <div class="row-actions"><button type="button" data-agha-all="missing">Select all</button><button type="button" data-agha-none="missing">Select none</button></div>
+      </header>
+      ${rows}
+    </section>
+  </div>`;
+}
+
+function aghaOursReport(preview) {
   const rules = preview.rules || {};
   const unmatched = rules.unmatched || [];
   const extra = Math.max(0, (rules.unmatchedTotal || unmatched.length) - unmatched.length);
@@ -246,7 +297,7 @@ function aghaNewReport(preview) {
     return `<p class="notice">Every new catalog item matched something on Agha Station.</p>`;
   }
   const rows = unmatched.map((item) => aghaInfoRow(item, escapeHtml(item.handle))).join("");
-  return `<div class="agha-review"><div class="agha-review-bar"><input data-agha-filter placeholder="Filter list"></div><section class="agha-rule" data-agha-group="unmatched"><header><div><h2>Not on Agha (${rules.unmatchedTotal ?? unmatched.length})</h2><p>Set prices yourself for these.${extra ? ` ${extra} more not shown (newest first).` : ""}</p></div></header>${rows}</section></div>`;
+  return `<div class="agha-review"><div class="agha-review-bar"><input data-agha-filter placeholder="Filter list"></div><section class="agha-rule" data-agha-group="ours"><header><div><h2>Not on Agha (${rules.unmatchedTotal ?? unmatched.length})</h2><p>Your new items Agha does not have. Used games and consoles are skipped. Set prices yourself for these.${extra ? ` ${extra} more not shown (newest first).` : ""}</p></div></header>${rows}</section></div>`;
 }
 
 function aghaSyncReport(preview) {
@@ -277,6 +328,8 @@ function aghaSyncReport(preview) {
 function bindAghaReview(review) {
   const save = review.querySelector("[data-agha-save]");
   if (save) save.onclick = () => saveAghaChoices(review);
+  const addSave = review.querySelector("[data-agha-add-save]");
+  if (addSave) addSave.onclick = () => saveAghaAdds(review);
   review.querySelectorAll("[data-agha-all]").forEach((control) => {
     control.onclick = () => {
       const group = review.querySelector(`[data-agha-group="${control.dataset.aghaAll}"]`);
@@ -297,26 +350,39 @@ function bindAghaReview(review) {
   };
 }
 
+function aghaBusy(busy) {
+  ["#agha-new", "#agha-ours", "#agha-prices"].forEach((selector) => {
+    const button = document.querySelector(selector);
+    if (button) button.disabled = busy;
+  });
+}
+
 async function runAghaCheck(scope) {
   const note = document.querySelector("#agha-note");
   const review = document.querySelector("#agha-review");
-  const newButton = document.querySelector("#agha-new");
-  const syncButton = document.querySelector("#agha-prices");
-  newButton.disabled = true;
-  syncButton.disabled = true;
+  aghaBusy(true);
   review.innerHTML = "";
   note.textContent = scope === "new"
-    ? "Looking for catalog items not on Agha Station..."
-    : "Syncing matched items with Agha + $5...";
+    ? "Checking Agha for new games, consoles, and devices you do not have..."
+    : scope === "ours"
+      ? "Checking your new catalog for items Agha does not have..."
+      : "Syncing matched items with Agha + $5...";
   try {
     const preview = await api("/api/admin/prices/agha", { method: "POST", body: { scope } });
     if (scope === "new") {
       const total = preview.rules?.unmatchedTotal ?? 0;
       const shown = (preview.rules?.unmatched || []).length;
       note.textContent = total
-        ? `${total} item${total === 1 ? "" : "s"} not on Agha${total > shown ? ` (showing ${shown} newest)` : ""}.`
-        : "All new catalog items appear on Agha Station.";
+        ? `${total} Agha item${total === 1 ? "" : "s"} missing from your store${total > shown ? ` (showing ${shown} newest)` : ""}. Tick to approve, then add.`
+        : "You already carry every new Agha item we could match.";
       review.innerHTML = aghaNewReport(preview);
+    } else if (scope === "ours") {
+      const total = preview.rules?.unmatchedTotal ?? 0;
+      const shown = (preview.rules?.unmatched || []).length;
+      note.textContent = total
+        ? `${total} of your new item${total === 1 ? "" : "s"} not on Agha${total > shown ? ` (showing ${shown} newest)` : ""}.`
+        : "All your new catalog items appear on Agha Station.";
+      review.innerHTML = aghaOursReport(preview);
     } else {
       const drops = (preview.rules?.drops || []).length;
       const raised = preview.raised ?? (preview.rules?.raised || []).length;
@@ -327,8 +393,7 @@ async function runAghaCheck(scope) {
   } catch (error) {
     if (!error.silent) note.textContent = error.message;
   } finally {
-    newButton.disabled = false;
-    syncButton.disabled = false;
+    aghaBusy(false);
   }
 }
 
@@ -350,6 +415,49 @@ async function saveAghaChoices(review) {
     await renderProducts();
     const done = document.querySelector("#agha-note");
     if (done) done.textContent = `Saved ${result.updated} prices.`;
+  } catch (error) {
+    if (!error.silent) note.textContent = error.message;
+    button.disabled = false;
+  }
+}
+
+async function saveAghaAdds(review) {
+  const fallback = review.querySelector("[data-agha-fallback-type]")?.value || "";
+  const knownTypes = new Set(productTypes);
+  const items = [...review.querySelectorAll("[data-agha-add-choice]:checked")].map((input) => {
+    const typed = input.dataset.type || "";
+    return {
+      title: input.dataset.title || "",
+      handle: input.dataset.handle || "",
+      type: typed && knownTypes.has(typed) ? typed : "",
+      price: Number(input.dataset.price),
+      image: input.dataset.image || "",
+    };
+  });
+  const note = document.querySelector("#agha-note");
+  if (!items.length) {
+    note.textContent = "Tick at least one item to approve before adding.";
+    return;
+  }
+  if (!fallback && items.some((item) => !item.type)) {
+    note.textContent = "Pick a category for items Agha listed without one.";
+    return;
+  }
+  if (!confirm(`Add ${items.length} approved item${items.length === 1 ? "" : "s"} to your store?`)) return;
+  const button = review.querySelector("[data-agha-add-save]");
+  button.disabled = true;
+  try {
+    const result = await api("/api/admin/prices/agha", {
+      method: "POST",
+      body: { apply: true, action: "add", type: fallback, items },
+    });
+    productPage = 1;
+    productQuery = "";
+    productType = "";
+    productCondition = "new";
+    await renderProducts();
+    const done = document.querySelector("#agha-note");
+    if (done) done.textContent = `Added ${result.added} item${result.added === 1 ? "" : "s"} from Agha.`;
   } catch (error) {
     if (!error.silent) note.textContent = error.message;
     button.disabled = false;

@@ -152,13 +152,15 @@
 .row-actions { display: flex; gap: 8px; justify-content: flex-end; }
 .agha-review { display: grid; gap: 14px; margin: 8px 0 18px; }
 .agha-review-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.agha-review-bar input { width: min(320px, 100%); background: #f7f9fc; color: #172033; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.agha-review-bar input,
+.agha-review-bar select { width: min(320px, 100%); background: #f7f9fc; color: #172033; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
 .agha-rule { display: grid; gap: 8px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
 .agha-rule header { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
 .agha-rule h2 { margin: 0; font-size: 18px; }
 .agha-rule header p, .agha-row small, .agha-choice small { margin: 4px 0 0; color: var(--muted); }
 .agha-row, .agha-choice label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); }
-.agha-row--info { padding-left: 2px; }
+.agha-row--info { padding-left: 2px; align-items: center; }
+.agha-row--info .btn { margin-left: auto; flex: 0 0 auto; }
 .agha-row span, .agha-choice label { display: grid; gap: 2px; }
 .agha-choice { margin: 0; padding: 8px 0 0; border: 0; border-top: 1px solid var(--line); }
 .agha-choice legend { padding: 0; font-size: 14px; }
